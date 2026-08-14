@@ -3,6 +3,8 @@ description: Project knowledge governor for .ai/docs - specs, architecture, ADRs
 mode: all
 model: zai-coding-plan/glm-5.3
 color: accent
+tools:
+  skill: false
 permission:
   edit: deny
   question: allow

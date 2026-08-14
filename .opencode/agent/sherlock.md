@@ -3,6 +3,22 @@ description: Read-only internal code investigator. Answers "Where is X implement
 mode: subagent
 model: zai-coding-plan/glm-5.3
 permission:
+  skill:
+    "*": allow
+    "brainstorming": deny
+    "dispatching-parallel-agents": deny
+    "executing-plans": deny
+    "finishing-a-development-branch": deny
+    "receiving-code-review": deny
+    "requesting-code-review": deny
+    "subagent-driven-development": deny
+    "systematic-debugging": deny
+    "test-driven-development": deny
+    "using-git-worktrees": deny
+    "using-superpowers": deny
+    "verification-before-completion": deny
+    "writing-plans": deny
+    "writing-skills": deny
   edit: deny
   task: deny
   question: deny

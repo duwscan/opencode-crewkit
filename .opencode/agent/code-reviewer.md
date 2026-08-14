@@ -3,6 +3,8 @@ description: Code reviewer for dispatched review tasks. Reviews completed work a
 mode: subagent
 model: zai-coding-plan/glm-5.3
 color: info
+tools:
+  skill: false
 permission:
   edit: deny
   task: deny

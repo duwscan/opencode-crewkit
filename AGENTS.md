@@ -116,8 +116,11 @@ be listed in the global config plugin array (install.sh checks).
   OMO (Sisyphus/Hephaestus/Explore/Librarian/Oracle) adapted for this architecture.
   See THIRD-PARTY-NOTICES.md for attribution — OMO-derived content is distributable
   free of charge for non-commercial use under its Sustainable Use License.
-- LemmeCook denies Superpowers process skills via `permission.skill` patterns;
-  domain skills remain allowed.
+- Skill loading per agent: WikiGuy/GoogleGuy/OldMan/CodeReviewer set
+  `tools: { skill: false }` (skill tool fully disabled, `<available_skills>`
+  omitted from context). Sherlock/LemmeCook keep the skill tool for domain
+  skills (ast-grep, docker, ...) but deny all 14 Superpowers process skills
+  via `permission.skill` patterns. BuildMate/PatchGuy use Superpowers freely.
 
 ## Install / update
 
