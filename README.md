@@ -33,17 +33,17 @@ Most agent frameworks solve problems you don't have by adding layers you have to
 graph TD
     USER([User])
 
-    USER --> BM[BuildMate<br/>feature engineer<br/>━━━━━━━━━<br/>collaborative<br/>approval: design gates]
-    USER --> PG[PatchGuy<br/>maintenance engineer<br/>━━━━━━━━━<br/>change-controlled<br/>approval: proposed change]
-    USER --> LC[LemmeCook<br/>autonomous executor<br/>━━━━━━━━━<br/>owns the outcome<br/>approval: none]
+    USER --> BM["BuildMate<br/>feature engineer<br/>collaborative · approval: design gates"]
+    USER --> PG["PatchGuy<br/>maintenance engineer<br/>change-controlled · approval: proposed change"]
+    USER --> LC["LemmeCook<br/>autonomous executor<br/>owns the outcome · approval: none"]
 
-    BM & PG -->|Superpowers| SP{{skill: brainstorming → plans<br/>→ TDD → verification}}
-    LC -->|own loop| OL{{execute → verify → recover}}
+    BM & PG -->|Superpowers| SP["process skills:<br/>brainstorming → plans → TDD → verification"]
+    LC -->|own loop| OL["execute → verify → recover"]
 
-    BM & PG & LC --> SL[Sherlock<br/>🔍 internal code intel<br/>read-only]
-    BM & PG & LC --> GG[GoogleGuy<br/>🌐 external research<br/>Context7 · Exa · GitHub]
-    BM & PG & LC --> OM[OldMan<br/>🦉 advisor<br/>"you can do that, but..."]
-    BM & PG -.dispatch.-> CR[CodeReviewer<br/>⚖️ spec + quality gate]
+    BM & PG & LC --> SL["Sherlock 🔍<br/>internal code intel · read-only"]
+    BM & PG & LC --> GG["GoogleGuy 🌐<br/>external research · Context7 · Exa · GitHub"]
+    BM & PG & LC --> OM["OldMan 🦉<br/>advisor · one recommendation"]
+    BM & PG -.dispatch.-> CR["CodeReviewer ⚖️<br/>spec + quality gate"]
 
     style USER fill:#2d3142,color:#fff
     style BM fill:#2ea44f,color:#fff
