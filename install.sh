@@ -120,10 +120,10 @@ check_wikiguy_plugin() {
     echo "WARNING: WikiGuy plugin incomplete (symlinked: $linked, configured: $configured)."
     echo "         Add \"./plugin/wiki-guy.ts\" to the plugin array in $DEST/opencode.json(c)."
   fi
-  if [[ -e "$DEST/GLOBAL-RULES.md" ]] && grep -q "GLOBAL-RULES.md" "$DEST/opencode.json" "$DEST/opencode.jsonc" 2>/dev/null; then
-    echo "Global rules (.ai/ redirect): installed and referenced in instructions."
+  if grep -qF "<!-- crewkit:global-rules:begin -->" "$DEST/AGENTS.md" 2>/dev/null; then
+    echo "Global rules (.ai/ redirect): managed block present in $DEST/AGENTS.md (auto-loaded)."
   else
-    echo "WARNING: GLOBAL-RULES.md missing or not referenced via \"instructions\" in opencode.json(c)."
+    echo "WARNING: global rules managed block missing from $DEST/AGENTS.md — re-run install.sh."
   fi
 }
 
