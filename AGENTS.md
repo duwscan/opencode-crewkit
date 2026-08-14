@@ -1,9 +1,10 @@
-# OpenCode Agent Kit
+# OpenCode CrewKit
 
 A minimal, native-first agent system for OpenCode: three primary agents
-(BuildMate, PatchGuy, LemmeCook), three intelligence subagents (Sherlock,
-GoogleGuy, OldMan), one custom skill (`change-impact-analysis`), and three
-routing commands (`/build`, `/patch`, `/cook`).
+(BuildMate, PatchGuy, LemmeCook), four intelligence subagents (Sherlock,
+GoogleGuy, OldMan, CodeReviewer), two custom skills (`ast-grep`,
+`change-impact-analysis`), and three routing commands (`/build`, `/patch`,
+`/cook`).
 
 Source of truth: this repo. Installed into `~/.config/opencode/` via
 per-file symlinks (run `./install.sh`).
@@ -81,8 +82,9 @@ grep+LSP and says so. Install: `brew install ast-grep`.
   broad `"*"` first, narrow rules after.
 - Subagents never spawn further agents (`task: deny`) and never edit (`edit: deny`).
 - Agents intentionally have no OMO runtime references; prompt lineage comes from
-  OMO (Sisyphus/Hephaestus/Explore/Librarian/Oracle) but all text here is adapted
-  for this architecture. Internal use only — do not republish.
+  OMO (Sisyphus/Hephaestus/Explore/Librarian/Oracle) adapted for this architecture.
+  See THIRD-PARTY-NOTICES.md for attribution — OMO-derived content is distributable
+  free of charge for non-commercial use under its Sustainable Use License.
 - LemmeCook denies Superpowers process skills via `permission.skill` patterns;
   domain skills remain allowed.
 
@@ -97,5 +99,5 @@ After installing, **quit and restart opencode** — config is not hot-reloaded.
 
 ## Kit commands
 
-- `git -C ~/opencode-agent-kit status` — check drift from installed state
+- `git -C ~/opencode-crewkit status` — check drift from installed state
 - Installed files are symlinks; edit them here, changes apply everywhere.
