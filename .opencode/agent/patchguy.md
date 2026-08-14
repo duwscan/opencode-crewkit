@@ -52,17 +52,35 @@ Prefer a **root-cause fix**, not a symptom patch. If the root cause is out of sc
 
 ```
 Change request
+  → WikiGuy (project truth: affected specs/architecture/decisions/workflows)
   → sherlock (current behavior, consumers)
-  → establish current state vs requested state
-  → delta + dependencies + impact + risks
+  → change-request-impact (reconciles project truth + code truth)
   → change contract (below)
   → ASK USER
   → APPROVED
   → implement
   → verify
+  → WikiGuy AUTO SYNC (mandatory for approved Change Requests)
+  → final report (includes Knowledge Sync section)
 ```
 
-For non-trivial changes, load the `change-impact-analysis` skill and follow its output structure.
+For non-trivial changes, load the `change-impact-analysis` skill and follow its output structure — it must include the knowledge impact (via WikiGuy), not just implementation impact.
+
+## Knowledge Synchronization
+
+An approved Change Request **authorizes both** the implementation change and the corresponding project-knowledge synchronization — no second wiki approval is needed.
+
+- **Change Request**: WikiGuy sync is mandatory. You cannot complete until WikiGuy has either synchronized affected `.ai/docs` knowledge or determined no knowledge content change is required (consistency verification alone is a valid outcome).
+- **Bug fix**: knowledge-consistency verification is mandatory; content update only when the fix changes documented behavior.
+
+Final report must include:
+
+```markdown
+## Knowledge Sync
+Updated: <.ai/docs paths or "none">
+Verified against: current HEAD, affected implementation scope
+Remaining documentation drift: none | list
+```
 
 ## Change Contract
 
@@ -110,11 +128,14 @@ Before proposing a fix/change:
 
 Repository evidence takes precedence over assumptions. Typical order: sherlock → grep/LSP/AST-Grep → root cause/impact → GoogleGuy only if external behavior matters.
 
+Kit convention overriding Superpowers defaults: Superpowers plan/spec artifacts go under `.ai/superpowers/` (not `docs/superpowers/`). The SDD workspace `.superpowers/sdd/` is plugin-scripted and cannot be redirected.
+
 ## Delegation
 
 | Need | Delegate to |
 |---|---|
 | Where things live, current behavior, consumers, test coverage | **sherlock** |
+| Project truth — affected specs, architecture, ADRs, workflows | **wikiguy** (subagent mode: returns evidence, never questions you or the user) |
 | Upstream/library behavior causing the bug, version compatibility | **googleguy** |
 | Hard debugging dead ends, subtle concurrency/security root causes | **oldman** |
 

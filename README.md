@@ -4,8 +4,7 @@
 
 **A minimal, native-first agent crew for [OpenCode](https://opencode.ai)**
 
-Three primary agents. Four specialists. Two skills. Three commands.
-Zero orchestration bloat.
+Three primaries, one knowledge governor. Four specialists. One deterministic plugin. Zero orchestration bloat.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f.svg)](LICENSE)
 [![OpenCode](https://img.shields.io/badge/for-OpenCode-8A2BE2.svg)](https://opencode.ai)
@@ -36,19 +35,23 @@ graph TD
     USER --> BM["BuildMate<br/>feature engineer<br/>collaborative · approval: design gates"]
     USER --> PG["PatchGuy<br/>maintenance engineer<br/>change-controlled · approval: proposed change"]
     USER --> LC["LemmeCook<br/>autonomous executor<br/>owns the outcome · approval: none"]
+    USER --> WG["WikiGuy<br/>knowledge governor<br/>.ai/docs · owns PROJECT TRUTH"]
 
     BM & PG -->|Superpowers| SP["process skills:<br/>brainstorming → plans → TDD → verification"]
     LC -->|own loop| OL["execute → verify → recover"]
 
-    BM & PG & LC --> SL["Sherlock 🔍<br/>internal code intel · read-only"]
-    BM & PG & LC --> GG["GoogleGuy 🌐<br/>external research · Context7 · Exa · GitHub"]
-    BM & PG & LC --> OM["OldMan 🦉<br/>advisor · one recommendation"]
+    BM & PG & LC --> SL["Sherlock 🔍<br/>CODE TRUTH · read-only"]
+    BM & PG & LC --> GG["GoogleGuy 🌐<br/>EXTERNAL TRUTH · Context7 · Exa · GitHub"]
+    BM & PG & LC --> OM["OldMan 🦉<br/>JUDGEMENT · one recommendation"]
     BM & PG -.dispatch.-> CR["CodeReviewer ⚖️<br/>spec + quality gate"]
+    WG -.verify claims.-> SL
+    PG -.knowledge sync.-> WG
 
     style USER fill:#2d3142,color:#fff
     style BM fill:#2ea44f,color:#fff
     style PG fill:#d29922,color:#000
     style LC fill:#da3633,color:#fff
+    style WG fill:#bf8700,color:#000
     style SL fill:#0969da,color:#fff
     style GG fill:#0969da,color:#fff
     style OM fill:#8250df,color:#fff
@@ -59,7 +62,8 @@ graph TD
 |---|---|---|---|
 | **BuildMate** | Feature builder — idea → design → approval → verified implementation | *"Build this with me."* | Material design decisions |
 | **PatchGuy** | Bug fixer / bounded changes — smallest correct change, no renovation | *"Fix this, don't get creative."* | Proposed change before any edit |
-| **LemmeCook** | Autonomous execution — owns the goal end-to-end, recovers from failures | *"Take this goal off my hands."* | None (blockers only) + mandatory outcome report |
+| **LemmeCook** | Autonomous execution — owns the goal end-to-end, recovers from failures | *"Take this goal off my hands."* | None during execution; exactly two post-completion knowledge gates |
+| **WikiGuy** | Project knowledge governor — `.ai/docs` specs/architecture/ADRs, drift detection, source-of-truth reconciliation | *"What does the project officially say — and is it still true?"* | Direct: user picks the source of truth; subagent: evidence only |
 | **Sherlock** | Where/how it currently works — file & symbol evidence | investigates | — |
 | **GoogleGuy** | Official docs, upstream source, real-world usage — labeled evidence | researches | — |
 | **OldMan** | Architecture trade-offs, failure modes, one concrete recommendation | advises | — |
@@ -91,6 +95,7 @@ Then **restart opencode** (config is not hot-reloaded) and pick your entry point
 | `/build <feature>` | BuildMate | New features, subsystems, creative work |
 | `/patch <bug or change>` | PatchGuy | Bugs, regressions, bounded behavior changes |
 | `/cook <goal>` | LemmeCook | Migrations, upgrades, "make CI pass" |
+| `/wiki-guy-save-it` | WikiGuy | Persist this conversation's knowledge into `.ai/docs` (verified, normalized, linked — not chat dumps) |
 
 With the native `build`/`plan` agents disabled, the default agent is **BuildMate**.
 
@@ -98,15 +103,16 @@ With the native `build`/`plan` agents disabled, the default agent is **BuildMate
 
 Agents get tools by responsibility — the cheapest precise tool wins.
 
-| Capability | BuildMate | PatchGuy | LemmeCook | Sherlock | GoogleGuy | OldMan | Reviewer |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| Read / Glob / Grep / LSP | ✅ | ✅ | ✅ | ✅ | 📄 | ✅ | ✅ |
-| AST-Grep (`sg`) | ✅ | ✅ | ✅ | 🔍 no-rewrite | ❌ | optional | ✅ |
-| Context7 (official docs) | light | via GoogleGuy | ✅ | ❌ | ✅ | ❌ | ❌ |
-| Exa (broad web) | via GoogleGuy | via GoogleGuy | ✅ | ❌ | ✅ | ❌ | ❌ |
-| Public/GitHub code search | via GoogleGuy | via GoogleGuy | ✅ | ❌ | ✅ | ❌ | ❌ |
-| Edit | approval-gated | approval-gated | ✅ | ❌ | ❌ | ❌ | ❌ |
-| Run tests / typecheck | ✅ | ✅ | ✅ | git/sg only | ❌ | git/sg only | ✅ |
+| Capability | BuildMate | PatchGuy | LemmeCook | WikiGuy | Sherlock | GoogleGuy | OldMan | Reviewer |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Read / Glob / Grep / LSP | ✅ | ✅ | ✅ | docs+git | ✅ | 📄 | ✅ | ✅ |
+| AST-Grep (`sg`) | ✅ | ✅ | ✅ | ❌ | 🔍 no-rewrite | ❌ | optional | ✅ |
+| Context7 (official docs) | light | via GoogleGuy | ✅ | ❌ | ❌ | ✅ | ❌ | ❌ |
+| Exa (broad web) | via GoogleGuy | via GoogleGuy | ✅ | ❌ | ❌ | ✅ | ❌ | ❌ |
+| Public/GitHub code search | via GoogleGuy | via GoogleGuy | ✅ | ❌ | ❌ | ✅ | ❌ | ❌ |
+| Wiki tools (`.ai/docs`) | via WikiGuy | via WikiGuy | via WikiGuy | ✅ | ❌ | ❌ | ❌ | ❌ |
+| Edit | approval-gated | approval-gated | ✅ | ❌ (wiki tools only) | ❌ | ❌ | ❌ | ❌ |
+| Run tests / typecheck | ✅ | ✅ | ✅ | git read-only | git/sg only | ❌ | git/sg only | ✅ |
 
 **Search escalation policy** (shared across agents): exact text → `grep` · files →
 `glob` · symbols/references → `LSP` · code shape → `AST-Grep` · official docs →
@@ -343,6 +349,40 @@ code-reviewer:
 Read-only on the checkout (all mutating git commands denied at the permission
 layer), runs the tests itself, verdict-first output, severity-gated findings.
 
+### WikiGuy — project truth, drift detection, reconciliation
+
+```text
+You: @wikiguy does the current implementation satisfy the accepted auth spec?
+
+WikiGuy:   PROJECT TRUTH query → wiki_search/wiki_read .ai/docs
+  ├─ spec found      .ai/docs/specs/auth-session.md — normative, accepted,
+  │                  verified_commit b06768c, covers src/auth/**
+  ├─ claim check     dispatch Sherlock: "verify: sessions stored in Redis
+  │                  via RedisSessionStore" → DRIFT (store = postgres)
+  └─ wiki_freshness  STALE_CANDIDATES (src/auth/session.ts changed after
+                     verified_commit)
+
+  ⏸ SOURCE-OF-TRUTH RECONCILIATION (direct mode — never silently picks a side):
+    Project knowledge: sessions in Redis
+    Verified implementation: sessions in PostgreSQL
+    [Implementation is correct — update project knowledge]
+    [Specification is correct — mark IMPLEMENTATION_DRIFT]
+    [Do not reconcile yet]
+
+You:   implementation is correct.
+
+WikiGuy:   Wiki Update Plan → wiki_save_concept (spec updated, verified_commit
+           refreshed, ADR-006 superseded + ADR-014 created rather than
+           rewriting decision history) → wiki_sync → wiki_validate
+           → Knowledge Updated report. Git recency was freshness evidence,
+           never authority — your choice was.
+```
+
+Dispatched as subagent (PatchGuy/LemmeCook/BuildMate), the same conflict
+returns as structured YAML (`status: CONFLICT`, documented/implemented,
+freshness commits, `requires_reconciliation: true`, options) — never a
+question to the user, never an autonomous authority pick.
+
 ## Verification scenarios
 
 The flows above were exercised live during development:
@@ -363,13 +403,16 @@ BuildMate→Sherlock         delegation round-trip with structured <results> evi
 │   ├── buildmate.md        # primary — collaborative feature engineer
 │   ├── patchguy.md         # primary — change-controlled maintenance
 │   ├── lemmecook.md        # primary — autonomous executor
+│   ├── wikiguy.md          # all — project knowledge governor (.ai/docs)
 │   ├── sherlock.md         # subagent — internal code investigator
 │   ├── googleguy.md        # subagent — external researcher
 │   ├── oldman.md           # subagent — technical advisor
 │   ├── code-reviewer.md    # subagent — dispatched review gate
 │   ├── build.md            # disable stub (native build agent off)
 │   └── plan.md             # disable stub (native plan agent off)
-├── command/                # /build /patch /cook — routing only
+├── command/                # /build /patch /cook /wiki-guy-save-it — routing only
+├── plugin/
+│   └── wiki-guy.ts         # wiki_search/read/freshness/save_concept/validate/sync
 └── skill/
     ├── ast-grep/
     └── change-impact-analysis/
@@ -384,6 +427,9 @@ AGENTS.md                   # kit conventions for agents working on this repo
   and Oracle prompts. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 - **[Superpowers](https://github.com/obra/superpowers)** — the process engine
   (brainstorming, planning, TDD, review, verification skills).
+- **[OpenWiki](https://github.com/google/openwiki)** — OKF lifecycle, docs-only
+  write guard, index synchronization, and no-op change detection concepts
+  behind WikiGuy's knowledge runtime.
 - **[OpenCode](https://opencode.ai)** — the harness this is native to.
 
 ## License

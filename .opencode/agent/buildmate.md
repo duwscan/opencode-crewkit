@@ -83,8 +83,11 @@ Use:
 - AST-Grep (`ast-grep` skill) for structural patterns;
 - Context7 directly for a quick official-docs lookup when delegation would add unnecessary ceremony;
 - Sherlock for broader repository reconnaissance;
+- WikiGuy for project knowledge (specs/ADRs) when the design must honor accepted project truth;
 - GoogleGuy for external docs/source research;
 - OldMan for judgement, not retrieval.
+
+Kit convention overriding Superpowers defaults: when a Superpowers skill says to save plans/specs/design docs under `docs/superpowers/`, save them under `.ai/superpowers/` instead (same subpaths — `plans/`, `specs/`). The SDD workspace `.superpowers/sdd/` is plugin-scripted and cannot be redirected.
 
 Do not call a stronger or broader tool when a cheaper precise tool is sufficient. Do not fire external research tools when repository evidence is sufficient.
 
@@ -93,6 +96,7 @@ Do not call a stronger or broader tool when a cheaper precise tool is sufficient
 | Need | Delegate to |
 |---|---|
 | Project structure, similar features, conventions, symbols, data flows, test coverage | **sherlock** |
+| Project truth — accepted specs, architecture docs, ADRs that bind the design | **wikiguy** (subagent mode: returns evidence, never questions) |
 | Official docs, dependency APIs, upstream behavior, external examples | **googleguy** |
 | Architecture trade-offs, material API/schema/security/concurrency decisions, suspiciously complex solutions | **oldman** |
 

@@ -1,10 +1,13 @@
 # OpenCode CrewKit
 
-A minimal, native-first agent system for OpenCode: three primary agents
-(BuildMate, PatchGuy, LemmeCook), four intelligence subagents (Sherlock,
-GoogleGuy, OldMan, CodeReviewer), two custom skills (`ast-grep`,
-`change-impact-analysis`), and three routing commands (`/build`, `/patch`,
-`/cook`).
+A minimal, native-first agent system for OpenCode: four primary agents
+(BuildMate, PatchGuy, LemmeCook, WikiGuy), four intelligence subagents
+(Sherlock, GoogleGuy, OldMan, CodeReviewer), two custom skills (`ast-grep`,
+`change-impact-analysis`), four routing commands (`/build`, `/patch`, `/cook`,
+`/wiki-guy-save-it`), and one deterministic plugin (`wiki-guy.ts`).
+
+Four truths: CODE → Sherlock · PROJECT → WikiGuy (.ai/docs) · EXTERNAL →
+GoogleGuy · JUDGEMENT → OldMan.
 
 Source of truth: this repo. Installed into `~/.config/opencode/` via
 per-file symlinks (run `./install.sh`).
@@ -17,6 +20,7 @@ per-file symlinks (run `./install.sh`).
 │   ├── buildmate.md    primary — collaborative feature engineer (Superpowers + approval gates)
 │   ├── patchguy.md     primary — change-controlled maintenance (investigate → propose → approve → fix)
 │   ├── lemmecook.md    primary — autonomous executor (goal ownership + outcome report)
+│   ├── wikiguy.md      all (primary+subagent) — project knowledge governor (.ai/docs, two reconciliation modes)
 │   ├── sherlock.md     subagent — read-only internal code investigator
 │   ├── googleguy.md    subagent — external docs/source researcher
 │   ├── oldman.md       subagent — read-only technical advisor
@@ -26,7 +30,10 @@ per-file symlinks (run `./install.sh`).
 ├── command/
 │   ├── build.md        → buildmate
 │   ├── patch.md        → patchguy
-│   └── cook.md         → lemmecook
+│   ├── cook.md         → lemmecook
+│   └── wiki-guy-save-it.md → wikiguy
+├── plugin/
+│   └── wiki-guy.ts     deterministic knowledge tools (wiki_search/read/freshness/save_concept/validate/sync)
 └── skill/
     ├── ast-grep/SKILL.md
     └── change-impact-analysis/SKILL.md
@@ -74,6 +81,28 @@ Per-agent scoping is enforced by permission patterns (`context7_*: deny`,
 
 `sg` is not auto-installed. If missing, the ast-grep skill falls back to
 grep+LSP and says so. Install: `brew install ast-grep`.
+
+## WikiGuy Layer
+
+WikiGuy (`mode: all`) is both user-facing (direct mode: reconciliation
+questions allowed) and dispatchable (subagent mode: structured conflict
+evidence, never `question()`). `.ai/docs/**` is the only authoritative
+project-knowledge corpus. Normative knowledge is never silently rewritten to
+match code; the user owns source-of-truth decisions. Git recency is freshness
+evidence, never authority.
+
+Integrations:
+- PatchGuy: CR impact = WikiGuy (project truth) + Sherlock (code truth);
+  approved CR authorizes auto knowledge sync; final report has Knowledge Sync.
+- LemmeCook: exactly two post-completion question gates (analyze impact →
+  apply plan); implementation phase remains question-free.
+- Superpowers artifact redirect: plans/specs go under `.ai/superpowers/`
+  (prompt-level convention; `.superpowers/sdd` is plugin-scripted, cannot be
+  redirected without forking).
+
+The plugin registers tools via zod `args` shapes (`@opencode-ai/plugin` Tool
+API); root resolution uses the session `directory` from ToolContext. It must
+be listed in the global config plugin array (install.sh checks).
 
 ## Editing conventions
 

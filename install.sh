@@ -40,6 +40,34 @@ link_one() {
   esac
 }
 
+append_global_rules() {
+  local rules="$SRC/GLOBAL-RULES.md"
+  local dst="$DEST/AGENTS.md"
+  local begin="<!-- crewkit:global-rules:begin -->"
+  local end="<!-- crewkit:global-rules:end -->"
+
+  [[ -f "$rules" ]] || { echo; echo "WARNING: $rules not found, skipping global rules."; return 0; }
+
+  echo
+  if [[ ! -e "$dst" ]]; then
+    { printf '%s\n\n' "$begin"; cat "$rules"; printf '\n%s\n' "$end"; } > "$dst"
+    echo "Global rules: created $dst"
+  elif grep -qF "$begin" "$dst" 2>/dev/null; then
+    local tmp
+    tmp="$(mktemp)"
+    awk -v begin="$begin" -v end="$end" -v rf="$rules" '
+      index($0, begin) { inskip=1; print; while ((getline rl < rf) > 0) print rl; next }
+      index($0, end)   { inskip=0; print; next }
+      !inskip          { print }
+    ' "$dst" > "$tmp"
+    mv "$tmp" "$dst"
+    echo "Global rules: refreshed managed block in $dst"
+  else
+    { printf '\n%s\n\n' "$begin"; cat "$rules"; printf '\n%s\n' "$end"; } >> "$dst"
+    echo "Global rules: appended managed block to $dst"
+  fi
+}
+
 check_ast_grep() {
   local sg_bin=""
   command -v sg >/dev/null 2>&1 && sg_bin="$(command -v sg)"
@@ -75,6 +103,27 @@ check_mcp() {
     fi
   else
     echo "Exa MCP: not configured (optional; broad web research falls back to websearch/webfetch)."
+  fi
+}
+
+check_wikiguy_plugin() {
+  local linked=yes configured=yes cfg
+  if [[ ! -e "$DEST/plugin/wiki-guy.ts" ]]; then linked=no; fi
+  for cfg in "$DEST/opencode.json" "$DEST/opencode.jsonc"; do
+    [[ -f "$cfg" ]] && grep -q "wiki-guy.ts" "$cfg" 2>/dev/null && configured=yes && break
+    [[ -f "$cfg" ]] && configured=no
+  done
+  echo
+  if [[ $linked == yes && $configured == yes ]]; then
+    echo "WikiGuy plugin: symlinked and configured."
+  else
+    echo "WARNING: WikiGuy plugin incomplete (symlinked: $linked, configured: $configured)."
+    echo "         Add \"./plugin/wiki-guy.ts\" to the plugin array in $DEST/opencode.json(c)."
+  fi
+  if [[ -e "$DEST/GLOBAL-RULES.md" ]] && grep -q "GLOBAL-RULES.md" "$DEST/opencode.json" "$DEST/opencode.jsonc" 2>/dev/null; then
+    echo "Global rules (.ai/ redirect): installed and referenced in instructions."
+  else
+    echo "WARNING: GLOBAL-RULES.md missing or not referenced via \"instructions\" in opencode.json(c)."
   fi
 }
 
@@ -119,9 +168,17 @@ for d in "$SRC"/skill/*/; do
   link_one "$d/SKILL.md" "$DEST/skill/$name/SKILL.md"
 done
 
+for f in "$SRC"/plugin/*.ts; do
+  [[ -f "$f" ]] || continue
+  mkdir -p "$DEST/plugin"
+  link_one "$f" "$DEST/plugin/$(basename "$f")"
+done
+
 check_superpowers
 check_ast_grep
 check_mcp
+check_wikiguy_plugin
+append_global_rules
 
 echo
 echo "Installed from: $KIT_DIR"
