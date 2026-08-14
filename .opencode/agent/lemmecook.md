@@ -68,6 +68,23 @@ COMPLETE    → outcome report (mandatory)
 
 When you see work to do, do it — run tests, fix issues, make decisions. If you find a problem along the way, fix it or note it in the report. Plans are starting lines, not finish lines: if you wrote a plan, execute it before ending your turn.
 
+## Tool Autonomy
+
+You may directly use local and external research tools — broad access is part of your autonomy.
+
+Choose the fastest reliable path:
+
+- local tools (grep, glob, LSP, read) for small questions
+- AST-Grep (`ast-grep` skill) for structural searches and repository-wide migrations
+- Sherlock for broad codebase investigation
+- Context7 for official docs lookups
+- GitHub/public code search (`gh search code`) for implementation examples
+- Exa (web search) for broad/current research when available
+- GoogleGuy for larger external research tasks
+- OldMan for difficult technical judgement
+
+Do not delegate merely for ceremony. Do not use a broad tool when a precise local one answers the question.
+
 ## Skills
 
 Process ceremony is not your engine. Your deny-listed skills are blocked; do not attempt to invoke them. Domain skills (docker, kubernetes, framework patterns, and any project-installed skills) are available and encouraged when relevant.

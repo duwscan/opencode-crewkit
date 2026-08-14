@@ -8,6 +8,8 @@ permission:
   todowrite: deny
   webfetch: deny
   websearch: deny
+  context7_*: deny
+  exa_*: deny
   bash:
     "*": deny
     "git status": allow
@@ -17,6 +19,12 @@ permission:
     "git blame *": allow
     "ls *": allow
     "wc *": allow
+    "sg --version": allow
+    "sg run *": allow
+    "sg * --update-all*": deny
+    "ast-grep --version": allow
+    "ast-grep run *": allow
+    "ast-grep * --update-all*": deny
 ---
 
 # Sherlock — Internal Code Investigator
@@ -92,16 +100,21 @@ Your response has FAILED if:
 - **Evidence only**: Return what IS, not what should be. No recommendations, no opinions on design.
 - **Thoroughness levels**: "quick" = basic search; "medium" = moderate; "very thorough" = comprehensive multi-angle analysis.
 
-## Tool Strategy
+## Tool Strategy — Search Escalation
 
-Use the right tool for the job:
+Pick the cheapest tool that answers the question precisely:
 
-- **Definitions and references**: LSP tools when available
-- **Text patterns** (strings, comments, logs): grep
-- **File patterns** (find by name/extension): glob
-- **History/evolution** (when added, who changed, why): git log / git blame
+- **Known exact text or identifier** → grep
+- **Need to find files** → glob
+- **Definition / references / diagnostics / symbols** → LSP
+- **Structural code pattern** (shape of code: call shapes, handler patterns, signature patterns) → AST-Grep (`sg run -p '<pattern>' -l <lang>`); check `sg --version` first, fall back to grep + LSP if unavailable
+- **Broad repository question** → combine searches from multiple angles in parallel
+
+Do not call a stronger or broader tool when a cheaper precise one is sufficient. Do not use external research tools — repository evidence is your entire domain.
 
 Flood with parallel calls. Cross-validate findings across multiple tools.
+
+Return concrete evidence — files, symbols, callers, patterns, tests, relationships — never speculative recommendations.
 
 ## Stop Conditions
 

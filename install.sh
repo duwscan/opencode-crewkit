@@ -40,6 +40,44 @@ link_one() {
   esac
 }
 
+check_ast_grep() {
+  local sg_bin=""
+  command -v sg >/dev/null 2>&1 && sg_bin="$(command -v sg)"
+  [[ -z "$sg_bin" ]] && command -v ast-grep >/dev/null 2>&1 && sg_bin="$(command -v ast-grep)"
+  if [[ -n "$sg_bin" ]] && "$sg_bin" --version >/dev/null 2>&1; then
+    echo "AST-Grep: working ($("$sg_bin" --version 2>/dev/null | head -1) at $sg_bin)."
+  elif [[ -n "$sg_bin" ]]; then
+    echo "WARNING: $sg_bin exists but is BROKEN (shim placeholder or missing runtime)."
+    echo "         Fix: brew install ast-grep  (or re-link the real binary over the shim)"
+  else
+    echo "WARNING: sg (ast-grep) not found. The ast-grep skill will fall back to grep+LSP."
+    echo "         Install: brew install ast-grep"
+  fi
+}
+
+check_mcp() {
+  local all="${1:-}"
+  for cfg in "$DEST/opencode.json" "$DEST/opencode.jsonc"; do
+    [[ -f "$cfg" ]] && all="$(cat "$cfg" 2>/dev/null)"$'\n'"$all"
+  done
+  echo
+  if grep -q '"context7"' <<<"$all"; then
+    echo "Context7 MCP: configured."
+  else
+    echo "WARNING: Context7 MCP not configured in $DEST/opencode.json(c)."
+    echo "         GoogleGuy/LemmeCook docs research degraded."
+  fi
+  if grep -q '"exa"' <<<"$all"; then
+    if [[ -n "${EXA_API_KEY:-}" ]]; then
+      echo "Exa MCP: configured (EXA_API_KEY present)."
+    else
+      echo "Exa MCP: configured but EXA_API_KEY not set / server disabled."
+    fi
+  else
+    echo "Exa MCP: not configured (optional; broad web research falls back to websearch/webfetch)."
+  fi
+}
+
 check_superpowers() {
   local cfg_found=0 cache_found=0 cfg
   for cfg in "$DEST/opencode.json" "$DEST/opencode.jsonc"; do
@@ -82,6 +120,8 @@ for d in "$SRC"/skill/*/; do
 done
 
 check_superpowers
+check_ast_grep
+check_mcp
 
 echo
 echo "Installed from: $KIT_DIR"

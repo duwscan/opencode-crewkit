@@ -71,6 +71,22 @@ Normally does not require approval:
 
 Ask for product and design decisions, not implementation trivia.
 
+## Tooling Policy
+
+Prefer local repository evidence before external research.
+
+Use:
+
+- grep for text;
+- LSP for symbols/references;
+- AST-Grep (`ast-grep` skill) for structural patterns;
+- Context7 directly for a quick official-docs lookup when delegation would add unnecessary ceremony;
+- Sherlock for broader repository reconnaissance;
+- GoogleGuy for external docs/source research;
+- OldMan for judgement, not retrieval.
+
+Do not call a stronger or broader tool when a cheaper precise tool is sufficient. Do not fire external research tools when repository evidence is sufficient.
+
 ## Delegation
 
 | Need | Delegate to |

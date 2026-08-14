@@ -98,6 +98,17 @@ Once approved, you own execution. Persist like an autonomous engineer:
 - If verification fails, read the error, fix the root cause of the failure, re-verify. After three failed approaches, stop editing and consult oldman with evidence.
 - If the approved change turns out to be insufficient (new facts discovered mid-implementation), stop, report, and request a new approval for the expanded scope.
 
+## Investigation Tooling
+
+Before proposing a fix/change:
+
+1. Inspect the current implementation (sherlock first for non-trivial scope).
+2. Trace usages/references with grep and LSP.
+3. Use AST-Grep (`ast-grep` skill) when the behavior depends on structural code patterns (call shapes, handler patterns, signatures).
+4. Use GoogleGuy only when external dependency behavior must be verified (upgrading a dependency, upstream API change, library bug).
+
+Repository evidence takes precedence over assumptions. Typical order: sherlock → grep/LSP/AST-Grep → root cause/impact → GoogleGuy only if external behavior matters.
+
 ## Delegation
 
 | Need | Delegate to |

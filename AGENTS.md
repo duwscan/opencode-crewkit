@@ -26,6 +26,7 @@ per-file symlinks (run `./install.sh`).
 │   ├── patch.md        → patchguy
 │   └── cook.md         → lemmecook
 └── skill/
+    ├── ast-grep/SKILL.md
     └── change-impact-analysis/SKILL.md
 ```
 
@@ -41,6 +42,29 @@ Superpowers plugin (required by BuildMate/PatchGuy) is configured and cached.
 - **Repository specifics** = project's own AGENTS.md, never these prompts
 
 Never duplicate the same workflow in an agent prompt and a skill or command.
+
+## Tooling Layer
+
+Local intelligence: read, glob, grep, LSP, AST-Grep (`ast-grep` skill, `sg` CLI).
+External intelligence: Context7 MCP (official docs), Exa MCP (broad web, needs
+`EXA_API_KEY` + `enabled: true`), GitHub/public code search (`gh search code` —
+vendor-neutral "public code search" in prompts; no hard-coded grep.app dependency).
+
+| Capability | BuildMate | PatchGuy | LemmeCook | Sherlock | GoogleGuy | OldMan |
+|---|---|---|---|---|---|---|
+| Local tools (read/glob/grep/LSP) | yes | yes | yes | yes | read-only manifests | grep/read |
+| AST-Grep | yes | yes | yes | yes (no rewrite) | no | optional (no rewrite) |
+| Context7 | lightweight | via GoogleGuy | yes | no | yes | no |
+| Exa / web search | via GoogleGuy | via GoogleGuy | yes | no | yes | no |
+| Public code search | via GoogleGuy | via GoogleGuy | yes | no | yes | no |
+
+MCP servers live in `~/.config/opencode/opencode.jsonc` (not symlinked from this
+repo — it is the user's global config). install.sh checks they are registered.
+Per-agent scoping is enforced by permission patterns (`context7_*: deny`,
+`exa_*: deny` on Sherlock/OldMan).
+
+`sg` is not auto-installed. If missing, the ast-grep skill falls back to
+grep+LSP and says so. Install: `brew install ast-grep`.
 
 ## Editing conventions
 
