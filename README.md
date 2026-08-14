@@ -60,10 +60,10 @@ graph TD
 | **BuildMate** | Feature builder — idea → design → approval → verified implementation | *"Build this with me."* | Material design decisions |
 | **PatchGuy** | Bug fixer / bounded changes — smallest correct change, no renovation | *"Fix this, don't get creative."* | Proposed change before any edit |
 | **LemmeCook** | Autonomous execution — owns the goal end-to-end, recovers from failures | *"Take this goal off my hands."* | None (blockers only) + mandatory outcome report |
-| **Sherlock** | Where/how it currently works — file & symbol evidence | * investigates * | — |
-| **GoogleGuy** | Official docs, upstream source, real-world usage — labeled evidence | * researches * | — |
-| **OldMan** | Architecture trade-offs, failure modes, one concrete recommendation | * advises * | — |
-| **CodeReviewer** | Dispatched review gate: spec compliance + quality verdicts | * reviews * | — |
+| **Sherlock** | Where/how it currently works — file & symbol evidence | investigates | — |
+| **GoogleGuy** | Official docs, upstream source, real-world usage — labeled evidence | researches | — |
+| **OldMan** | Architecture trade-offs, failure modes, one concrete recommendation | advises | — |
+| **CodeReviewer** | Dispatched review gate: spec compliance + quality verdicts | reviews | — |
 
 ## Quick start
 
