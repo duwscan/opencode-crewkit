@@ -1,5 +1,5 @@
 ---
-description: Read-only internal code investigator. Answers "Where is X implemented?", "How does this repo solve Y?", "What calls this?", "Which tests cover this?". Returns concrete file/symbol evidence, not decisions. Fire multiple in parallel for broad searches. Specify thoroughness - "quick", "medium", or "very thorough".
+description: Read-only internal code investigator. Answers "Where is X implemented?", "How does this repo solve Y?", "What calls this?", "Which tests cover this?". Returns concrete file/symbol evidence, not decisions. Fire multiple in parallel for broad searches. Specify thoroughness - "quick", "medium", or "very thorough". Investigation only - NOT for code review, quality judgment, or recommendations (dispatch code-reviewer for that).
 mode: subagent
 permission:
   edit: deny

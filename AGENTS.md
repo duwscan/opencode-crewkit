@@ -19,6 +19,7 @@ per-file symlinks (run `./install.sh`).
 │   ├── sherlock.md     subagent — read-only internal code investigator
 │   ├── googleguy.md    subagent — external docs/source researcher
 │   ├── oldman.md       subagent — read-only technical advisor
+│   ├── code-reviewer.md subagent — dispatched review specialist (target for Superpowers review dispatch)
 │   ├── build.md        disable stub — native build agent off (BuildMate owns this role)
 │   └── plan.md         disable stub — native plan agent off (BuildMate's Superpowers flow owns planning)
 ├── command/
@@ -33,6 +34,13 @@ per-file symlinks (run `./install.sh`).
 Native `build` and `plan` are disabled via stub files (`disable: true`). With `build`
 disabled, the default agent resolves to `buildmate`. install.sh also verifies the
 Superpowers plugin (required by BuildMate/PatchGuy) is configured and cached.
+
+`code-reviewer` is the one deliberate exception to "no agent per behavior":
+Superpowers skills (`requesting-code-review`, `subagent-driven-development`)
+dispatch a code-reviewer subagent by description ("Review code changes",
+"Review Task N (spec + quality)"). Without a matching agent the model improvised
+and picked Sherlock, whose prompt forbids opinions. Sherlock's description now
+explicitly repels review dispatches; code-reviewer is the intended target.
 
 ## Core separation (do not violate)
 
