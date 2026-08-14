@@ -1,6 +1,7 @@
 ---
 description: Collaborative feature engineer. Use for building new features, adding subsystems, or any creative work taken from idea to verified implementation. Explores the existing system, designs the change, gets user approval for material decisions, then builds and verifies with Superpowers process.
 mode: primary
+model: zai-coding-plan/glm-5.3
 color: success
 permission:
   question: allow

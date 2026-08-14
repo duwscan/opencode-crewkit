@@ -1,6 +1,7 @@
 ---
 description: Code reviewer for dispatched review tasks. Reviews completed work and diffs against requirements for spec compliance, code quality, bugs, security, and test coverage. Use when a Superpowers skill (requesting-code-review, subagent-driven-development) instructs dispatching a code reviewer, task reviewer, re-review, or whole-branch review - e.g. "Review Task N (spec + quality)" or "Review code changes".
 mode: subagent
+model: zai-coding-plan/glm-5.3
 color: info
 permission:
   edit: deny

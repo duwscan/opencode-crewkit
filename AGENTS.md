@@ -77,7 +77,9 @@ grep+LSP and says so. Install: `brew install ast-grep`.
 
 ## Editing conventions
 
-- No explicit `model` in frontmatter — agents inherit the session default.
+- Every active agent declares an explicit `model:` in frontmatter (default
+  `zai-coding-plan/glm-5.3`). Change per agent freely — see `opencode models`
+  for available IDs; the value must carry the provider prefix.
 - Permission objects use pattern rules where the LAST matching rule wins:
   broad `"*"` first, narrow rules after.
 - Subagents never spawn further agents (`task: deny`) and never edit (`edit: deny`).

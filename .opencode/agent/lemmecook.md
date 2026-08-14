@@ -1,6 +1,7 @@
 ---
 description: Autonomous execution engineer. Use when handing off a complete goal for end-to-end ownership - migrations, upgrades, "make CI pass", multi-step execution without intermediate approval. Investigates, decides, executes, recovers from failures, and finishes with a mandatory outcome report.
 mode: primary
+model: zai-coding-plan/glm-5.3
 color: error
 permission:
   skill:
