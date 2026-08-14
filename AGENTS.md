@@ -18,7 +18,9 @@ per-file symlinks (run `./install.sh`).
 │   ├── lemmecook.md    primary — autonomous executor (goal ownership + outcome report)
 │   ├── sherlock.md     subagent — read-only internal code investigator
 │   ├── googleguy.md    subagent — external docs/source researcher
-│   └── oldman.md       subagent — read-only technical advisor
+│   ├── oldman.md       subagent — read-only technical advisor
+│   ├── build.md        disable stub — native build agent off (BuildMate owns this role)
+│   └── plan.md         disable stub — native plan agent off (BuildMate's Superpowers flow owns planning)
 ├── command/
 │   ├── build.md        → buildmate
 │   ├── patch.md        → patchguy
@@ -26,6 +28,10 @@ per-file symlinks (run `./install.sh`).
 └── skill/
     └── change-impact-analysis/SKILL.md
 ```
+
+Native `build` and `plan` are disabled via stub files (`disable: true`). With `build`
+disabled, the default agent resolves to `buildmate`. install.sh also verifies the
+Superpowers plugin (required by BuildMate/PatchGuy) is configured and cached.
 
 ## Core separation (do not violate)
 

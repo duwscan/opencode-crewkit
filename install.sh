@@ -40,6 +40,30 @@ link_one() {
   esac
 }
 
+check_superpowers() {
+  local cfg_found=0 cache_found=0 cfg
+  for cfg in "$DEST/opencode.json" "$DEST/opencode.jsonc"; do
+    if [[ -f "$cfg" ]] && grep -q "superpowers" "$cfg" 2>/dev/null; then
+      cfg_found=1
+      break
+    fi
+  done
+  if ls -d "$HOME/.cache/opencode/packages/"superpowers@* >/dev/null 2>&1; then
+    cache_found=1
+  fi
+
+  echo
+  if [[ $cfg_found -eq 1 && $cache_found -eq 1 ]]; then
+    echo "Superpowers: installed (plugin configured and package cached)."
+  elif [[ $cfg_found -eq 1 ]]; then
+    echo "Superpowers: configured in opencode.json(c) but not cached yet - downloads on next start."
+  else
+    echo "WARNING: Superpowers plugin not configured in $DEST/opencode.json(c)."
+    echo "         BuildMate and PatchGuy depend on Superpowers process skills."
+    echo "         Fix: add \"plugin\": [\"superpowers@git+https://github.com/obra/superpowers.git\"]"
+  fi
+}
+
 mkdir -p "$DEST/agent" "$DEST/command" "$DEST/skill"
 
 for f in "$SRC"/agent/*.md; do
@@ -56,6 +80,8 @@ for d in "$SRC"/skill/*/; do
   mkdir -p "$DEST/skill/$name"
   link_one "$d/SKILL.md" "$DEST/skill/$name/SKILL.md"
 done
+
+check_superpowers
 
 echo
 echo "Installed from: $KIT_DIR"
