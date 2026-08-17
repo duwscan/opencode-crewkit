@@ -9,6 +9,8 @@ permission:
     "requesting-code-review": allow
     "receiving-code-review": allow
   edit: deny
+  write: deny
+  patch: deny
   task: deny
   question: deny
   todowrite: deny

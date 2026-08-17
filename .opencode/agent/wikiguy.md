@@ -7,6 +7,8 @@ tools:
   skill: false
 permission:
   edit: deny
+  write: deny
+  patch: deny
   question: allow
   webfetch: deny
   websearch: deny

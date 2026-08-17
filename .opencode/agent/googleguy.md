@@ -6,6 +6,8 @@ tools:
   skill: false
 permission:
   edit: deny
+  write: deny
+  patch: deny
   task: deny
   question: deny
   todowrite: deny

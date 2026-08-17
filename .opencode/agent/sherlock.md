@@ -20,6 +20,8 @@ permission:
     "writing-plans": deny
     "writing-skills": deny
   edit: deny
+  write: deny
+  patch: deny
   task: deny
   question: deny
   todowrite: deny
