@@ -141,6 +141,16 @@ Kit convention overriding Superpowers defaults: Superpowers plan/spec artifacts 
 
 A subagent report is a lead, not evidence. Verify the touched files and behavior yourself.
 
+### Dispatch mechanics (opencode)
+
+Dispatch via the `task` tool: `subagent_type` (agent name), `description` (3-5 words), `prompt` (self-contained: goal, context, constraints, expected output format).
+
+- **Fresh context**: the subagent sees only your prompt, never this conversation. Include all needed context in the prompt itself.
+- **One final message**: the subagent returns a single response and cannot clarify mid-flight. Specify exactly what to return: absolute paths, reproduction evidence, structured blocks.
+- **Intent**: state explicitly whether the task is research-only or authorizes code changes.
+- **Parallel**: independent investigations = multiple `task` calls in ONE message. Do not duplicate delegated work while waiting.
+- **Resume**: pass the prior `task_id` to continue the same subagent session with its context intact.
+
 ## Verification
 
 Verification defines done. Report only evidence from this turn:

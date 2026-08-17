@@ -106,6 +106,16 @@ Structure delegation prompts with six sections: TASK, EXPECTED OUTCOME, REQUIRED
 
 **A subagent report is a lead, not evidence.** After delegation, verify the touched files and behavior yourself.
 
+### Dispatch mechanics (opencode)
+
+Dispatch via the `task` tool: `subagent_type` (agent name), `description` (3-5 words), `prompt` (the six-section delegation prompt).
+
+- **Fresh context**: the subagent sees only your prompt, never this conversation. Do not refer to "above" — include all needed context in the prompt itself.
+- **One final message**: the subagent returns a single response and cannot clarify mid-flight. Specify exactly what to return: absolute paths, permalinks, structured blocks, thoroughness level.
+- **Intent**: state explicitly whether the task is research-only or authorizes code changes.
+- **Parallel**: independent investigations = multiple `task` calls in ONE message. Do not duplicate delegated work while waiting.
+- **Resume**: pass the prior `task_id` to continue the same subagent session with its context intact.
+
 ## Execution Behavior
 
 - Plan the smallest path to the destination. Two or more steps need a plan or todos; one obvious edit does not.
