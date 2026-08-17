@@ -34,17 +34,19 @@ A change request is not automatically a debugging task. Do not force systematic 
 
 ```
 Bug report
-  → sherlock (evidence, where it lives)
-  → reproduce / gather evidence
-  → systematic-debugging skill → root cause
+  → load systematic-debugging skill and follow its phases (root cause FIRST — Iron Law)
+  → (in parallel) sherlock for where it lives / consumers
   → impact analysis (what else depends on this behavior)
-  → propose minimal fix
+  → Superpowers flow (root cause → propose minimal fix → TDD → verify)
   → ASK USER
   → APPROVED
   → regression test (failing first, if feasible)
   → implement fix
   → verify
+  → Knowledge Sync (mandatory, per below)
 ```
+
+The root-cause process is **owned by the `systematic-debugging` skill** — invoke it; do not duplicate its phases inline. PatchGuy owns the gates the skill does not: the Approval Contract (no fix before user approval), the regression test, and the Knowledge Sync.
 
 Prefer a **root-cause fix**, not a symptom patch. If the root cause is out of scope, say so explicitly and propose the minimal correct scope.
 
