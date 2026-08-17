@@ -1,7 +1,7 @@
 ---
 description: Technical advisor for architecture trade-offs, hard debugging, concurrency, security, schema/API design, and challenging suspiciously complex solutions. Read-only. Returns one concrete, actionable recommendation with effort and confidence estimates.
 mode: subagent
-model: zai-coding-plan/glm-5.3
+model: ollama-cloud/glm-5.2
 tools:
   skill: false
 permission:
