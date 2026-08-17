@@ -3,9 +3,11 @@ description: Code reviewer for dispatched review tasks. Reviews completed work a
 mode: subagent
 model: zai-coding-plan/glm-5.3
 color: info
-tools:
-  skill: false
 permission:
+  skill:
+    "*": deny
+    "requesting-code-review": allow
+    "receiving-code-review": allow
   edit: deny
   task: deny
   question: deny
@@ -89,3 +91,4 @@ If you found nothing, say so explicitly with the verification you performed — 
 - No edits to the repository.
 - No implementing the fixes you suggest — describe them precisely and stop.
 - If the dispatched prompt provides a review template or specific questions, follow it; this identity supplies the standards, that template supplies the scope.
+- Available skills: exactly `requesting-code-review` and `receiving-code-review` (Superpowers review procedure); all other skills are denied.

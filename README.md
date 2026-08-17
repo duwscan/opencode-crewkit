@@ -132,7 +132,10 @@ a hard block on `sg --update-all` (no rewrites from a read-only investigator).
 
 LemmeCook deliberately **denies** Superpowers *process* skills (enforced via
 `permission.skill` patterns) while keeping domain skills — autonomy is the point;
-ceremony is not.
+ceremony is not. CodeReviewer is scoped the inverse way: skill access is
+default-deny with exactly two allows — `requesting-code-review` and
+`receiving-code-review` — since it is the dispatch target of the Superpowers
+review flow.
 
 ## Design principles
 

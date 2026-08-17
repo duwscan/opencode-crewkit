@@ -1,0 +1,83 @@
+---
+type: Workflow
+title: Knowledge Sync Workflow
+description: Bốn đường ghi kiến thức được phép vào .ai/docs — direct reconciliation, LemmeCook Gates 1-2, PatchGuy Change Request auto-sync, /wiki-guy-save-it; write discipline, validation, trạng thái tài liệu.
+status: accepted
+tags:
+  - workflow
+  - wikiguy
+  - knowledge-sync
+  - okf
+sources:
+  - .opencode/agent/wikiguy.md
+  - .opencode/agent/lemmecook.md
+  - .opencode/agent/patchguy.md
+  - .opencode/command/wiki-guy-save-it.md
+x_wikiguy:
+  knowledge_kind: Workflow
+  authority: descriptive
+  verified_commit: 96e66ba4cf865cbae39707f6a0b2fab526fb3ded
+  covers:
+    - .opencode/agent/wikiguy.md
+    - .opencode/agent/lemmecook.md
+    - .opencode/agent/patchguy.md
+    - .opencode/command/wiki-guy-save-it.md
+generated:
+  by: wikiguy
+  date: 2026-08-17
+---
+
+# Workflow: Knowledge Sync vào `.ai/docs`
+
+Mô tả bốn đường ghi kiến thức được phép vào corpus, theo Write Discipline của WikiGuy: **analysis luôn được phép; writes chỉ qua wiki tools, chỉ khi workflow chủ quản cho phép.**
+
+## Nguyên tắc chung
+
+- Mọi write đi qua `wiki_save_concept` (đường ghi hợp lệ duy nhất), sau đó `wiki_sync` (index/log) rồi `wiki_validate`.
+- Normative knowledge không bao giờ bị viết lại âm thầm để khớp code. ADR bị vô hiệu → `SUPERSEDED` + ADR mới.
+- No-op saves là hành vi đúng: "No documentation changes required" — không tạo metadata/log noise.
+
+## Đường 1: Direct reconciliation (WikiGuy user-facing)
+
+Khi WikiGuy phát hiện **material conflict** giữa `.ai/docs` và implementation đã verify, nó hỏi user chọn nguồn sự thật:
+
+- **[Implementation is correct — update project knowledge]** → user lựa chọn = ủy quyền reconciliation cho scope bị ảnh hưởng: xác định knowledge bị ảnh hưởng, Wiki Update Plan, sync qua `wiki_save_concept` + `wiki_sync` + `wiki_validate`, refresh provenance/`verified_commit`. ADR bị vô hiệu → supersede.
+- **[Specification is correct — keep project knowledge, mark IMPLEMENTATION_DRIFT]** → giữ normative knowledge; ghi `x_wikiguy.consistency: { status: implementation_drift, detected_at_commit: <sha> }`; trả evidence để dispatch PatchGuy đưa code về đúng.
+- **[Do not reconcile yet]** → không thay đổi gì; báo conflict chưa giải quyết.
+
+## Đường 2: LemmeCook — hai post-completion knowledge gates
+
+Chỉ sau Outcome Report (implementation + verification hoàn tất):
+
+1. **Gate 1 — Permission to analyze knowledge impact**: user đồng ý → WikiGuy phân tích read-only (không ghi); từ chối → xong, không phân tích.
+2. **Gate 2 — Approval of the wiki update plan**: trình bày plan chính xác (paths + UPDATE/CREATE/SUPERSEDE + lý do); user đồng ý → WikiGuy ghi + validate; từ chối → xong, `.ai/docs` không đổi.
+
+Cấm `question()` trong implementation phase; hai gate này là ngoại lệ duy nhất.
+
+## Đường 3: PatchGuy — Change Request auto-sync
+
+- **Change Request đã được approval** = ủy quyền CẢ implementation lẫn knowledge sync — không cần xin wiki approval lần hai.
+- Sync **bắt buộc**: không hoàn thành được cho tới khi WikiGuy đã đồng bộ knowledge bị ảnh hưởng HOẶC xác định không cần thay đổi nội dung (consistency verification là kết quả hợp lệ).
+- **Bug fix**: consistency verification bắt buộc; cập nhật nội dung chỉ khi fix thay đổi behavior đã được tài liệu hóa.
+- Final report phải có section `## Knowledge Sync` (updated paths / verified against / remaining drift).
+
+## Đường 4: `/wiki-guy-save-it` (command)
+
+Entrypoint user: persist kiến thức hội thoại vào `.ai/docs`. Pipeline:
+
+1. Trích knowledge đáng giữ (specs, architecture, decisions có rationale, workflows, references) — KHÔNG phải "save chat as Markdown".
+2. Phân loại mỗi ứng viên: knowledge_kind + authority (normative/descriptive).
+3. `wiki_search` tìm concept hiện có để UPDATE/SUPERSEDE thay vì duplicate.
+4. Verify implementation claims với Sherlock (current HEAD).
+5. Ghi qua `wiki_save_concept` (OKF frontmatter, `x_wikiguy`, `verified_commit`).
+6. `wiki_sync` rồi `wiki_validate`.
+7. Báo cáo created/updated/superseded + evidence + drift còn lại.
+
+## Kiểm tra sau mọi write
+
+- `wiki_validate`: OKF structure, required `type`, `x_wikiguy` integrity (knowledge_kind; normative cần `verified_commit`), internal links resolve, `index.md` + `log.md` tồn tại.
+- `wiki_sync`: regenerate `index.md` từ titles/descriptions, append `log.md`; no-op im lặng khi không có gì đổi.
+
+## Trạng thái tài liệu
+
+`VERIFIED / LIKELY_FRESH / STALE / CONFLICT / UNVERIFIED / IMPLEMENTATION_DRIFT / ARCHITECTURE_DRIFT` — freshness qua `wiki_freshness` (`verified_commit` + `covers`, git diff), rồi semantic verification qua Sherlock khi có `STALE_CANDIDATES`.
