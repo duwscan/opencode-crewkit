@@ -174,7 +174,34 @@ for f in "$SRC"/plugin/*.ts; do
   link_one "$f" "$DEST/plugin/$(basename "$f")"
 done
 
+check_superpowers_gate() {
+  local linked=yes configured=no cfg cached
+  [[ -e "$DEST/plugin/superpowers-gate.ts" ]] || linked=no
+  for cfg in "$DEST/opencode.json" "$DEST/opencode.jsonc"; do
+    [[ -f "$cfg" ]] && grep -q "superpowers-gate.ts" "$cfg" 2>/dev/null && configured=yes && break
+  done
+  echo
+  if [[ $linked == yes && $configured == yes ]]; then
+    echo "Superpowers gate: symlinked and configured (strips superpowers bootstrap from non-superpowers agents)."
+  else
+    echo "WARNING: Superpowers gate incomplete (symlinked: $linked, configured: $configured)."
+    echo "         Without it, every non-superpowers agent (subagents, wikiguy, ...) receives the superpowers bootstrap."
+  fi
+  # Drift canary: the gate matches the bootstrap by literal markers. If upstream
+  # superpowers.js rewords them, the gate silently no-ops — surface that here.
+  for cached in "$HOME/.cache/opencode/packages/"superpowers@*/.opencode/plugins/superpowers.js; do
+    [[ -f "$cached" ]] || continue
+    if ! grep -qF "You have superpowers." "$cached" || ! grep -qF "EXTREMELY_IMPORTANT" "$cached"; then
+      echo "WARNING: cached superpowers.js no longer contains the bootstrap markers the gate matches."
+      echo "         $cached"
+      echo "         The gate is likely no-op now — update isBootstrapPart() in .opencode/plugin/superpowers-gate.ts."
+    fi
+    break
+  done
+}
+
 check_superpowers
+check_superpowers_gate
 check_ast_grep
 check_mcp
 check_wikiguy_plugin
