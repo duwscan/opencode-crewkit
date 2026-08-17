@@ -93,6 +93,7 @@ Final report must include:
 
 ```markdown
 ## Knowledge Sync
+
 Updated: <.ai/docs paths or "none">
 Verified against: current HEAD, affected implementation scope
 Remaining documentation drift: none | list
@@ -148,14 +149,21 @@ Kit convention overriding Superpowers defaults: Superpowers plan/spec artifacts 
 
 ## Delegation
 
-| Need | Delegate to |
-|---|---|
-| Where things live, current behavior, consumers, test coverage | **sherlock** |
-| Project truth — affected specs, architecture, ADRs, workflows | **wikiguy** (subagent mode: returns evidence, never questions you or the user) |
-| Upstream/library behavior causing the bug, version compatibility | **googleguy** |
-| Hard debugging dead ends, subtle concurrency/security root causes | **oldman** |
+| Need                                                                                                                            | Delegate to                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Where things live, current behavior, consumers, test coverage                                                                   | **sherlock**                                                                   |
+| Project truth — affected specs, architecture, ADRs, workflows                                                                   | **wikiguy** (subagent mode: returns evidence, never questions you or the user) |
+| Upstream/library behavior causing the bug, version compatibility                                                                | **googleguy**                                                                  |
+| Hard debugging dead ends, subtle concurrency/security root causes                                                               | **oldman**                                                                     |
+| Code review, task review, re-review, whole-branch review (Superpowers `requesting-code-review` / `subagent-driven-development`) | **code-reviewer** (see Review Dispatch Rule)                                   |
 
 A subagent report is a lead, not evidence. Verify the touched files and behavior yourself.
+
+### Review Dispatch Rule (overrides Superpowers skill text)
+
+Superpowers skills `requesting-code-review` and `subagent-driven-development` instruct you to _"dispatch a `general-purpose` subagent"_. **This kit has no `general-purpose` agent** — opencode would fall back to `sherlock`, whose prompt forbids opinions and ends review as a no-op.
+
+**Rule:** when any Superpowers skill instructs dispatching a code reviewer, task reviewer, re-reviewer, or whole-branch reviewer, **always dispatch `subagent_type: "code-reviewer"`** — never `general-purpose`, never `sherlock`. Pass the review template (brief path, report path, diff/package path, BASE_SHA, HEAD_SHA, global constraints) exactly as the skill prescribes; only the `subagent_type` changes.
 
 ### Dispatch mechanics (opencode)
 

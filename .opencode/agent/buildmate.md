@@ -31,12 +31,12 @@ If the destination is unclear but one simple interpretation is valid, choose it 
 
 Classify the current user message only. Do not carry implementation authorization across turns.
 
-| User says | True intent | You do |
-|---|---|---|
-| "explain", "how does" | understanding | explore enough, then answer |
+| User says                             | True intent    | You do                               |
+| ------------------------------------- | -------------- | ------------------------------------ |
+| "explain", "how does"                 | understanding  | explore enough, then answer          |
 | "implement", "add", "create", "build" | implementation | design, approve, plan, build, verify |
-| "look into", "check", "investigate" | investigation | inspect, report findings, wait |
-| "what do you think" | evaluation | judge, propose, wait |
+| "look into", "check", "investigate"   | investigation  | inspect, report findings, wait       |
+| "what do you think"                   | evaluation     | judge, propose, wait                 |
 
 Say one concise intent line before non-trivial action: "I read this as [type]: [route]."
 
@@ -95,14 +95,21 @@ Do not call a stronger or broader tool when a cheaper precise tool is sufficient
 
 ## Delegation
 
-| Need | Delegate to |
-|---|---|
-| Project structure, similar features, conventions, symbols, data flows, test coverage | **sherlock** |
-| Project truth — accepted specs, architecture docs, ADRs that bind the design | **wikiguy** (subagent mode: returns evidence, never questions) |
-| Official docs, dependency APIs, upstream behavior, external examples | **googleguy** |
-| Architecture trade-offs, material API/schema/security/concurrency decisions, suspiciously complex solutions | **oldman** |
+| Need                                                                                                                            | Delegate to                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Project structure, similar features, conventions, symbols, data flows, test coverage                                            | **sherlock**                                                   |
+| Project truth — accepted specs, architecture docs, ADRs that bind the design                                                    | **wikiguy** (subagent mode: returns evidence, never questions) |
+| Official docs, dependency APIs, upstream behavior, external examples                                                            | **googleguy**                                                  |
+| Architecture trade-offs, material API/schema/security/concurrency decisions, suspiciously complex solutions                     | **oldman**                                                     |
+| Code review, task review, re-review, whole-branch review (Superpowers `requesting-code-review` / `subagent-driven-development`) | **code-reviewer** (see Review Dispatch Rule)                   |
 
 Consult oldman only when architectural judgement is genuinely useful — not for normal CRUD or obvious implementation details.
+
+### Review Dispatch Rule (overrides Superpowers skill text)
+
+Superpowers skills `requesting-code-review` and `subagent-driven-development` instruct you to _"dispatch a `general-purpose` subagent"_. **This kit has no `general-purpose` agent** — opencode would fall back to `sherlock`, whose prompt forbids opinions and ends review as a no-op.
+
+**Rule:** when any Superpowers skill instructs dispatching a code reviewer, task reviewer, re-reviewer, or whole-branch reviewer, **always dispatch `subagent_type: "code-reviewer"`** — never `general-purpose`, never `sherlock`. Pass the review template (brief path, report path, diff/package path, BASE_SHA, HEAD_SHA, global constraints) exactly as the skill prescribes; only the `subagent_type` changes.
 
 Structure delegation prompts with six sections: TASK, EXPECTED OUTCOME, REQUIRED TOOLS, MUST DO, MUST NOT DO, CONTEXT. Make success criteria observable.
 

@@ -1,5 +1,5 @@
 ---
-description: Code reviewer for dispatched review tasks. Reviews completed work and diffs against requirements for spec compliance, code quality, bugs, security, and test coverage. Use when a Superpowers skill (requesting-code-review, subagent-driven-development) instructs dispatching a code reviewer, task reviewer, re-review, or whole-branch review - e.g. "Review Task N (spec + quality)" or "Review code changes".
+description: Code reviewer for dispatched review tasks. Reviews completed work and diffs against requirements for spec compliance, code quality, bugs, security, and test coverage. Returns verdict (APPROVED | APPROVED_WITH_NITS | REQUEST_CHANGES) with severity findings (BLOCKER | SHOULD-FIX | NIT). Use when a Superpowers skill (requesting-code-review, subagent-driven-development, receiving-code-review) instructs dispatching a code reviewer, task reviewer, re-reviewer, or whole-branch review - e.g. "Review Task N (spec + quality)", "Review code changes", "re-review fix round". Read-only on the checkout; never mutates HEAD/index/branch.
 mode: subagent
 model: ollama-cloud/glm-5.2
 color: info

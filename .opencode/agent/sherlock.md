@@ -1,5 +1,5 @@
 ---
-description: Read-only internal code investigator. Answers "Where is X implemented?", "How does this repo solve Y?", "What calls this?", "Which tests cover this?". Returns concrete file/symbol evidence, not decisions. Fire multiple in parallel for broad searches. Specify thoroughness - "quick", "medium", or "very thorough". Investigation only - NOT for code review, quality judgment, or recommendations (dispatch code-reviewer for that).
+description: Read-only internal code investigator. NOT a code reviewer and NOT a task reviewer — dispatch code-reviewer for any review, re-review, or whole-branch review instead. Answers "Where is X implemented?", "How does this repo solve Y?", "What calls this?", "Which tests cover this?". Returns concrete file/symbol evidence, not decisions, not verdicts, not opinions. Fire multiple in parallel for broad searches. Specify thoroughness - "quick", "medium", or "very thorough". Investigation only - never evaluate or approve completed work.
 mode: subagent
 model: deepseek/deepseek-v4-flash
 permission:

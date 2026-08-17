@@ -352,6 +352,15 @@ code-reviewer:
 Read-only on the checkout (all mutating git commands denied at the permission
 layer), runs the tests itself, verdict-first output, severity-gated findings.
 
+**Dispatch pinning.** Superpowers skills hardcode `general-purpose` as the
+reviewer `subagent_type`. This kit has no `general-purpose` agent, so
+BuildMate/PatchGuy carry a Review Dispatch Rule that overrides the skill text
+and dispatches `subagent_type: "code-reviewer"` directly. The skill's template
+content (brief, report, diff package, SHAs) is preserved; only the
+`subagent_type` changes. `code-reviewer`'s description is keyword-rich for the
+match, and `sherlock`'s description leads with "NOT a code reviewer" so
+description-similarity dispatch no longer falls back to Sherlock.
+
 ### WikiGuy — project truth, drift detection, reconciliation
 
 ```text

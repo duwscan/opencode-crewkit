@@ -48,10 +48,22 @@ Superpowers plugin (required by BuildMate/PatchGuy) is configured and cached.
 
 `code-reviewer` is the one deliberate exception to "no agent per behavior":
 Superpowers skills (`requesting-code-review`, `subagent-driven-development`)
-dispatch a code-reviewer subagent by description ("Review code changes",
-"Review Task N (spec + quality)"). Without a matching agent the model improvised
-and picked Sherlock, whose prompt forbids opinions. Sherlock's description now
-explicitly repels review dispatches; code-reviewer is the intended target.
+instruct dispatching a `general-purpose` subagent — but this kit has no
+`general-purpose` agent, and the model would otherwise improvise and pick
+Sherlock, whose prompt forbids opinions. Three layers pin the dispatch:
+
+1. **BuildMate & PatchGuy** carry an explicit Review Dispatch Rule that overrides
+   Superpowers skill text: any code/task/re-review/whole-branch review dispatch
+   must use `subagent_type: "code-reviewer"` — never `general-purpose`, never
+   `sherlock`. The skill's template content (brief, report, diff package, SHAs)
+   is preserved; only the `subagent_type` changes.
+2. **`code-reviewer` description** is keyword-rich for the dispatch match
+   ("code review", "task reviewer", "re-review", "spec compliance", "verdict",
+   "BLOCKER / SHOULD-FIX / NIT", "requesting-code-review",
+   "subagent-driven-development", "receiving-code-review").
+3. **`sherlock` description** leads with "NOT a code reviewer and NOT a task
+   reviewer" and avoids review-quality keywords, so description-similarity
+   dispatch no longer favors Sherlock for review work.
 
 ## Core separation (do not violate)
 
