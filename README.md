@@ -4,7 +4,7 @@
 
 **A minimal, native-first agent crew for [OpenCode](https://opencode.ai)**
 
-Three primaries, one knowledge governor. Four specialists. One deterministic plugin. Zero orchestration bloat.
+Three primaries, one knowledge governor. Four specialists. Two deterministic plugins. Zero orchestration bloat.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f.svg)](LICENSE)
 [![OpenCode](https://img.shields.io/badge/for-OpenCode-8A2BE2.svg)](https://opencode.ai)
@@ -412,10 +412,12 @@ BuildMate→Sherlock         delegation round-trip with structured <results> evi
 │   ├── oldman.md           # subagent — technical advisor
 │   ├── code-reviewer.md    # subagent — dispatched review gate
 │   ├── build.md            # disable stub (native build agent off)
-│   └── plan.md             # disable stub (native plan agent off)
+│   ├── plan.md             # disable stub (native plan agent off)
+│   └── explore.md          # disable stub (native explore agent off; Sherlock owns the role)
 ├── command/                # /build /patch /cook /wiki-guy-save-it — routing only
 ├── plugin/
-│   └── wiki-guy.ts         # wiki_search/read/freshness/save_concept/validate/sync
+│   ├── wiki-guy.ts         # wiki_search/read/freshness/save_concept/validate/sync
+│   └── superpowers-gate.ts # strips superpowers bootstrap from non-superpowers agents
 └── skill/
     ├── ast-grep/
     └── change-impact-analysis/

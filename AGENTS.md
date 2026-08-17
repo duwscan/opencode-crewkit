@@ -4,7 +4,8 @@ A minimal, native-first agent system for OpenCode: four primary agents
 (BuildMate, PatchGuy, LemmeCook, WikiGuy), four intelligence subagents
 (Sherlock, GoogleGuy, OldMan, CodeReviewer), two custom skills (`ast-grep`,
 `change-impact-analysis`), four routing commands (`/build`, `/patch`, `/cook`,
-`/wiki-guy-save-it`), and one deterministic plugin (`wiki-guy.ts`).
+`/wiki-guy-save-it`), and two deterministic plugins (`wiki-guy.ts`,
+`superpowers-gate.ts`).
 
 Four truths: CODE → Sherlock · PROJECT → WikiGuy (.ai/docs) · EXTERNAL →
 GoogleGuy · JUDGEMENT → OldMan.
@@ -26,14 +27,16 @@ per-file symlinks (run `./install.sh`).
 │   ├── oldman.md       subagent — read-only technical advisor
 │   ├── code-reviewer.md subagent — dispatched review specialist (target for Superpowers review dispatch)
 │   ├── build.md        disable stub — native build agent off (BuildMate owns this role)
-│   └── plan.md         disable stub — native plan agent off (BuildMate's Superpowers flow owns planning)
+│   ├── plan.md         disable stub — native plan agent off (BuildMate's Superpowers flow owns planning)
+│   └── explore.md      disable stub — native explore agent off (Sherlock owns this role; general kept for Superpowers subagent dispatch)
 ├── command/
 │   ├── build.md        → buildmate
 │   ├── patch.md        → patchguy
 │   ├── cook.md         → lemmecook
 │   └── wiki-guy-save-it.md → wikiguy
 ├── plugin/
-│   └── wiki-guy.ts     deterministic knowledge tools (wiki_search/read/freshness/save_concept/validate/sync)
+│   ├── wiki-guy.ts         deterministic knowledge tools (wiki_search/read/freshness/save_concept/validate/sync)
+│   └── superpowers-gate.ts strips superpowers bootstrap from non-superpowers agents (strip-list, allow-by-default)
 └── skill/
     ├── ast-grep/SKILL.md
     └── change-impact-analysis/SKILL.md
@@ -82,6 +85,20 @@ Per-agent scoping is enforced by permission patterns (`context7_*: deny`,
 `sg` is not auto-installed. If missing, the ast-grep skill falls back to
 grep+LSP and says so. Install: `brew install ast-grep`.
 
+## Superpowers gate
+
+The upstream superpowers plugin injects its bootstrap into the first user
+message of every session step — including subagent sessions — because its
+hook receives no agent context. `superpowers-gate.ts` runs after superpowers
+(auto-discovered plugins register after config-declared ones) and splices the
+bootstrap out for a strip-list of agents: sherlock, googleguy, oldman,
+wikiguy, lemmecook, code-reviewer, native general/scout/explore, and
+title/summary/compaction (defense-in-depth — hidden agents currently use a
+separate LLM path that bypasses the transform). Allow-by-default: unknown
+agents keep the bootstrap. If upstream changes the bootstrap format, the gate
+no-ops (fail-safe); install.sh greps the cached superpowers.js for the markers
+and warns on drift.
+
 ## WikiGuy Layer
 
 WikiGuy (`mode: all`) is both user-facing (direct mode: reconciliation
@@ -111,7 +128,9 @@ be listed in the global config plugin array (install.sh checks).
   for available IDs; the value must carry the provider prefix.
 - Permission objects use pattern rules where the LAST matching rule wins:
   broad `"*"` first, narrow rules after.
-- Subagents never spawn further agents (`task: deny`) and never edit (`edit: deny`).
+- Subagents never spawn further agents (`task: deny`) and never edit
+  (`edit`/`write`/`patch` all denied — `edit` alone is not enough; `write`
+  and `patch` are separate tools).
 - Agents intentionally have no OMO runtime references; prompt lineage comes from
   OMO (Sisyphus/Hephaestus/Explore/Librarian/Oracle) adapted for this architecture.
   See THIRD-PARTY-NOTICES.md for attribution — OMO-derived content is distributable
