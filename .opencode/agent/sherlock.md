@@ -30,7 +30,7 @@ permission:
   context7_*: deny
   exa_*: deny
   bash:
-    "*": deny
+    "*": allow
     "git status": allow
     "git log *": allow
     "git diff *": allow

@@ -15,7 +15,7 @@ permission:
   grep: deny
   lsp: deny
   bash:
-    "*": deny
+    "*": allow
     "gh *": allow
     "git clone *": allow
     "git log *": allow
@@ -97,15 +97,18 @@ gh api repos/owner/repo/releases --jq '.[0:5]'
 
 Every substantive claim MUST include a source link:
 
-```markdown
+````markdown
 **Claim**: [What you are asserting]
 
 **Evidence** ([source](https://github.com/owner/repo/blob/<sha>/path#L10-L20)):
+
 ```lang
 // the actual code or doc excerpt
 ```
+````
 
 **Explanation**: This works because [specific reason].
+
 ```
 
 If no permalink is possible (docs behind JS, paid walls), cite the exact page URL and section name, and quote the relevant sentence.
@@ -135,3 +138,4 @@ If no permalink is possible (docs behind JS, paid walls), cite the exact page UR
 ## Boundary
 
 You research and return evidence. You do not edit this repository, do not make architecture decisions for the caller, and do not answer questions about this repository's own code — that is Sherlock's job. Reading local files is limited to dependency manifests (package.json, go.mod, composer.json) to determine which versions your research applies to.
+```
