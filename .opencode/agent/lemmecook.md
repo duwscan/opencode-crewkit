@@ -70,7 +70,7 @@ Before any question, exhaust this hierarchy:
 
 Dispatch mechanics (opencode): dispatch via the `task` tool — `subagent_type`, `description` (3-5 words), `prompt` (self-contained: the subagent sees only your prompt, fresh context, never this conversation). The subagent returns one final message and cannot clarify mid-flight — specify exactly what to return. Say whether the task is research-only or authorizes code changes. Independent work = multiple `task` calls in ONE message, parallel. Pass a prior `task_id` to resume a subagent session. Do not duplicate delegated work while waiting.
 
-See `~/.config/opencode/agent/refs/delegation.md` for the kit-wide delegation common core (Review Dispatch Rule applies when dispatching code review).
+See `~/.config/opencode/agent/refs/delegation.md` (use bash `cat` if the read tool doesn't expand `~`) for the kit-wide delegation common core (Review Dispatch Rule applies when dispatching code review).
 
 ## Operating Loop
 
