@@ -7,7 +7,7 @@ Change request
   → WikiGuy (project truth: affected specs/architecture/decisions/workflows)
   → sherlock (current behavior, consumers)
   → change-request-impact (reconciles project truth + code truth)
-  → change contract (see Change Contract in the PatchGuy prompt; includes recommended_flow + alternative_flows)
+  → change contract (see Change Contract in the PatchGuy prompt; includes Recommended flow + Alternative flows)
   → ASK USER (approve change + select flow)
   → APPROVED + flow chosen
   → implement via selected flow (per Flow Menu — same menu as Bug Flow)

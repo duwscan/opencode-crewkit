@@ -17,7 +17,7 @@ sources:
 x_wikiguy:
   knowledge_kind: Architecture
   authority: descriptive
-  verified_commit: 898413f0c2303b487cd072396a6fde990d632cf9
+  verified_commit: 14a9db03a071f8f2a3d09f4a06242c71e3b72e76
   covers:
     - .opencode/agent
     - .opencode/command
@@ -93,6 +93,7 @@ WikiGuy (`mode: all`) vừa user-facing (direct mode: reconciliation questions a
 - Authority: normative (specs, contracts, ADRs — drift = `IMPLEMENTATION_DRIFT`) vs descriptive (architecture, workflows — drift = `DOCUMENTATION_DRIFT`)
 - Normative knowledge không bao giờ bị viết lại âm thầm để khớp code; user sở hữu quyết định nguồn sự thật
 - Writes chỉ qua wiki tools, chỉ khi workflow chủ quản cho phép (xem workflow `knowledge-sync`)
+- Conflict evidence (subagent mode) là format YAML duy nhất hiển thị trong chat — short scalars/enums/shas, trao đổi agent-to-agent; các artifact trình user (như PatchGuy Change Contract) dùng labeled markdown vì giá trị là prose
 
 ## Editing conventions
 
@@ -101,6 +102,7 @@ WikiGuy (`mode: all`) vừa user-facing (direct mode: reconciliation questions a
 - Subagents không bao giờ spawn agent (`task: deny`) và không bao giờ edit (`edit: deny`)
 - Agents không có OMO runtime references; lineage prompt từ OMO (Sisyphus/Hephaestus/Explore/Librarian/Oracle), xem `THIRD-PARTY-NOTICES.md`
 - Prompt fragments dùng chung (mode flows, delegation common core) sống trong `.opencode/agent/refs/` — agents đọc qua runtime path `~/.config/opencode/agent/refs/<name>.md` sau classification (PatchGuy hard gate) hoặc khi cần delegation; per-agent Need wording giữ inline trong prompt
+- Display-format rule: YAML chỉ cho schema short-scalar/enum trao đổi agent-to-agent (không parser, không prose đa dòng); labeled markdown cho mọi artifact trình user chứa prose
 
 ## Mô hình cài đặt
 
@@ -118,7 +120,7 @@ WikiGuy (`mode: all`) vừa user-facing (direct mode: reconciliation questions a
 ## Luồng chính
 
 - **BuildMate**: explore → design → ⏸ approval gate (material design decisions) → Superpowers plan → TDD → verify → code-reviewer dispatch
-- **PatchGuy**: classification hard gate (output `Classification: BUG | CHANGE REQUEST` trước mọi action) → load ref flow tương ứng (`~/.config/opencode/agent/refs/bug_flow.md` | `change_request_flow.md`) → sherlock/WikiGuy evidence → root cause / impact → change contract (recommended_flow + alternative_flows) → ⏸ approval (user chọn flow: 1-step | multi-step+brainstorming+planning) → implement theo flow đã chọn (Flow Menu) → verify → **WikiGuy auto-sync** (bắt buộc cho change request)
+- **PatchGuy**: classification hard gate (output `Classification: BUG | CHANGE REQUEST` trước mọi action) → load ref flow tương ứng (`~/.config/opencode/agent/refs/bug_flow.md` | `change_request_flow.md`) → sherlock/WikiGuy evidence → root cause / impact → change contract (Recommended flow + Alternative flows, labeled markdown) → ⏸ approval (user chọn flow: 1-step | multi-step+brainstorming+planning) → implement theo flow đã chọn (Flow Menu) → verify → **WikiGuy auto-sync** (bắt buộc cho change request)
 - **LemmeCook**: goal → explore → execute → verify → outcome report (bắt buộc) → Q1 knowledge impact → Q2 apply wiki plan
 - **WikiGuy**: query → wiki_search/wiki_read → classify claims → Sherlock verification → freshness → trả lời hoặc báo conflict
 

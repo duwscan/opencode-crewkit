@@ -9,7 +9,7 @@ Bug report
   → load systematic-debugging skill and follow its phases (root cause FIRST — Iron Law)
   → (in parallel) sherlock for where it lives / consumers
   → impact analysis (what else depends on this behavior)
-  → propose minimal fix → Change Contract (with recommended_flow + alternative_flows) → ASK USER → APPROVED + flow chosen
+  → propose minimal fix → Change Contract (with Recommended flow + Alternative flows) → ASK USER → APPROVED + flow chosen
 ```
 
 **Post-approval — implement via the approved flow (per Flow Menu):**

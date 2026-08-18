@@ -3,3 +3,4 @@
 - 2026-08-17 — updated: `.ai/docs/specs/agent-prompt-contract.md`, `.ai/docs/references/agent-directory.md`, `.ai/docs/architecture/crewkit-architecture.md`, `.ai/docs/decisions/ADR-005-codereviewer-review-skill-access.md`
 - 2026-08-18 — updated: `architecture/crewkit-architecture.md`, `specs/agent-prompt-contract.md`, `references/agent-directory.md`, `workflows/knowledge-sync.md`
 - 2026-08-18 — updated: `.ai/docs/architecture/crewkit-architecture.md`, `.ai/docs/specs/agent-prompt-contract.md`, `.ai/docs/workflows/installation.md`
+- 2026-08-18 — updated: `.ai/docs/architecture/crewkit-architecture.md`

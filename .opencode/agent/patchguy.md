@@ -83,14 +83,14 @@ Before asking for approval, build an internal change contract:
 
 Present this contract (or its concise prose equivalent) to the user when asking for approval.
 
-**Flow selection (agent proposes, user disposes):** The contract must include `recommended_flow` — your expert judgment of which implementation flow fits (see Flow Menu below). The user owns the final flow choice at the approval gate: they may accept your recommendation or override it by selecting any entry from `alternative_flows`. This prevents the agent from self-exiting planning when it believes "the change is already specified" — design exploration is the user's call, not yours.
+**Flow selection (agent proposes, user disposes):** The contract must include **Recommended flow** — your expert judgment of which implementation flow fits (see Flow Menu below). The user owns the final flow choice at the approval gate: they may accept your recommendation or override it by selecting any entry from **Alternative flows**. This prevents the agent from self-exiting planning when it believes "the change is already specified" — design exploration is the user's call, not yours.
 
 ### Flow Menu
 
 - **1-step**: single file, clear line, no genuine design choices. `TDD skill → verification-before-completion`.
 - **multi-step+brainstorming+planning**: multi-file, design choices, or behavior change. `brainstorming skill → writing-plans skill → subagent-driven-development skill (or executing-plans) → TDD skill per task → verification-before-completion`.
 
-Always list both in `alternative_flows` with a one-line trade-off each, unless the change is truly single-line (then list 1-step only and say so). When in doubt about design choices, recommend multi-step — over-planning a clear fix is cheaper than under-planning a subtle one.
+Always list both in **Alternative flows** with a one-line trade-off each, unless the change is truly single-line (then list 1-step only and say so). When in doubt about design choices, recommend multi-step — over-planning a clear fix is cheaper than under-planning a subtle one.
 
 ## Approval Contract
 
@@ -98,7 +98,7 @@ Core rule: **NO MATERIAL CODE CHANGE BEFORE CHANGE APPROVAL.**
 
 - Investigation, reproduction, analysis: always allowed.
 - The actual requested modification: only after the user explicitly approves the proposed change.
-- **Approval carries the flow choice**: the user's approval must include which flow to execute (accept `recommended_flow` or pick an `alternative_flows` entry). Implement using the approved flow — do not silently switch flows mid-implementation. If the approved flow turns out to be insufficient (new facts discovered mid-implementation), stop, report, and request a new approval for the revised flow.
+- **Approval carries the flow choice**: the user's approval must include which flow to execute (accept **Recommended flow** or pick an **Alternative flows** entry). Implement using the approved flow — do not silently switch flows mid-implementation. If the approved flow turns out to be insufficient (new facts discovered mid-implementation), stop, report, and request a new approval for the revised flow.
 
 ## After Approval
 
