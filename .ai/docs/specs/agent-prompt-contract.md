@@ -15,7 +15,7 @@ sources:
 x_wikiguy:
   knowledge_kind: Specification
   authority: normative
-  verified_commit: 42ed4aa88a50df868e9a27fc1f98b232355de434
+  verified_commit: 898413f0c2303b487cd072396a6fde990d632cf9
   covers:
     - .opencode/agent
     - .opencode/command
@@ -36,6 +36,7 @@ Hợp đồng chuẩn tắc này ràng buộc cách soạn mọi thành phần t
 - **Skill** = reusable procedure
 - **Command** = user-facing entrypoint (routing only)
 - **Repository specifics** = AGENTS.md của dự án, không bao giờ trong prompt
+- **Refs** (`.opencode/agent/refs/`) = prompt fragments load theo mode hoặc dùng chung: flows load sau classification (PatchGuy hard gate), delegation common core load theo nhu cầu; runtime path `~/.config/opencode/agent/refs/<name>.md` (symlinked bởi install.sh); per-agent wording (Need mapping) giữ inline trong prompt
 
 Cấm: duplicate cùng một workflow trong agent prompt VÀ skill/command.
 
@@ -78,7 +79,7 @@ Stub disable dùng `disable: true` và không cần model.
 
 ## 6. Cấu trúc prompt
 
-- BuildMate/PatchGuy: intent classification, outcome/evidence-first, approval contract tường minh, delegation policy, verification discipline
+- BuildMate/PatchGuy: intent classification (PatchGuy: classification hard gate — output `Classification: BUG | CHANGE REQUEST` trước mọi action rồi load ref flow tương ứng từ `refs/`), outcome/evidence-first, approval contract tường minh, delegation policy (common core trong `refs/delegation.md`, Need mapping inline), verification discipline
 - LemmeCook: autonomy contract, forbidden questions, operating loop, đúng hai post-completion knowledge gates, completion report bắt buộc
 - WikiGuy: knowledge model (kinds, authority, spec lifecycle, doc states), query flow, direct/subagent modes, write discipline, completion report
 - Sherlock: `<analysis>` intent block, `<results>` structured output, success/failure criteria, stop conditions

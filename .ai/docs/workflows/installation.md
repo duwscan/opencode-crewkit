@@ -13,13 +13,13 @@ sources:
 x_wikiguy:
   knowledge_kind: Workflow
   authority: descriptive
-  verified_commit: 96e66ba4cf865cbae39707f6a0b2fab526fb3ded
+  verified_commit: 898413f0c2303b487cd072396a6fde990d632cf9
   covers:
     - install.sh
     - .opencode/GLOBAL-RULES.md
 generated:
   by: wikiguy
-  date: 2026-08-17
+  date: 2026-08-18
 ---
 
 # Workflow: Cài đặt và cập nhật CrewKit
@@ -34,7 +34,8 @@ Người dùng chạy `./install.sh` (hoặc `./install.sh --force`) trong repo,
 
 1. **Resolve paths**: `KIT_DIR` = thư mục repo; `SRC` = `$KIT_DIR/.opencode`; `DEST` = `~/.config/opencode`.
 2. **Symlink từng file** (qua `link_one`):
-   - Mọi `agent/*.md` → `$DEST/agent/`
+   - Mọi `agent/*.md` → `$DEST/agent/` (glob không đệ quy — không nhận subdirectory)
+   - Cả thư mục `agent/refs/` → `$DEST/agent/refs` (directory-level symlink riêng — ref files auto-propagate; `--force` thay regular dir xung đột)
    - Mọi `command/*.md` → `$DEST/command/`
    - Mọi `skill/*/SKILL.md` → `$DEST/skill/<name>/SKILL.md`
    - Mọi `plugin/*.ts` → `$DEST/plugin/`

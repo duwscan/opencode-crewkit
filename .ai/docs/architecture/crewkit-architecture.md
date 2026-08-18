@@ -17,7 +17,7 @@ sources:
 x_wikiguy:
   knowledge_kind: Architecture
   authority: descriptive
-  verified_commit: 42ed4aa88a50df868e9a27fc1f98b232355de434
+  verified_commit: 898413f0c2303b487cd072396a6fde990d632cf9
   covers:
     - .opencode/agent
     - .opencode/command
@@ -100,10 +100,11 @@ WikiGuy (`mode: all`) vừa user-facing (direct mode: reconciliation questions a
 - Permission dùng pattern rules, rule khớp **sau cùng** thắng: rule rộng `"*"` trước, rule hẹp sau
 - Subagents không bao giờ spawn agent (`task: deny`) và không bao giờ edit (`edit: deny`)
 - Agents không có OMO runtime references; lineage prompt từ OMO (Sisyphus/Hephaestus/Explore/Librarian/Oracle), xem `THIRD-PARTY-NOTICES.md`
+- Prompt fragments dùng chung (mode flows, delegation common core) sống trong `.opencode/agent/refs/` — agents đọc qua runtime path `~/.config/opencode/agent/refs/<name>.md` sau classification (PatchGuy hard gate) hoặc khi cần delegation; per-agent Need wording giữ inline trong prompt
 
 ## Mô hình cài đặt
 
-`install.sh` idempotent: symlink từng file vào `~/.config/opencode/` (agent, command, skill, plugin), quản lý block global rules trong `~/.config/opencode/AGENTS.md`, pre-flight môi trường (Superpowers plugin, ast-grep, MCP Context7/Exa, WikiGuy plugin). `--force` thay thế regular file xung đột. Sau cài đặt phải khởi động lại opencode (config không hot-reload). Chi tiết: workflow `installation`.
+`install.sh` idempotent: symlink từng file vào `~/.config/opencode/` (agent, command, skill, plugin) và symlink nguyên thư mục `agent/refs/`, quản lý block global rules trong `~/.config/opencode/AGENTS.md`, pre-flight môi trường (Superpowers plugin, ast-grep, MCP Context7/Exa, WikiGuy plugin). `--force` thay thế regular file xung đột. Sau cài đặt phải khởi động lại opencode (config không hot-reload). Chi tiết: workflow `installation`.
 
 ## Routing commands
 
@@ -117,7 +118,7 @@ WikiGuy (`mode: all`) vừa user-facing (direct mode: reconciliation questions a
 ## Luồng chính
 
 - **BuildMate**: explore → design → ⏸ approval gate (material design decisions) → Superpowers plan → TDD → verify → code-reviewer dispatch
-- **PatchGuy**: classify (bug vs change request) → sherlock/WikiGuy evidence → root cause / impact → change contract (recommended_flow + alternative_flows) → ⏸ approval (user chọn flow: 1-step | multi-step+brainstorming+planning) → implement theo flow đã chọn (Flow Menu) → verify → **WikiGuy auto-sync** (bắt buộc cho change request)
+- **PatchGuy**: classification hard gate (output `Classification: BUG | CHANGE REQUEST` trước mọi action) → load ref flow tương ứng (`~/.config/opencode/agent/refs/bug_flow.md` | `change_request_flow.md`) → sherlock/WikiGuy evidence → root cause / impact → change contract (recommended_flow + alternative_flows) → ⏸ approval (user chọn flow: 1-step | multi-step+brainstorming+planning) → implement theo flow đã chọn (Flow Menu) → verify → **WikiGuy auto-sync** (bắt buộc cho change request)
 - **LemmeCook**: goal → explore → execute → verify → outcome report (bắt buộc) → Q1 knowledge impact → Q2 apply wiki plan
 - **WikiGuy**: query → wiki_search/wiki_read → classify claims → Sherlock verification → freshness → trả lời hoặc báo conflict
 
