@@ -9,7 +9,7 @@ Three primaries, one knowledge governor. Four specialists. Two deterministic plu
 [![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f.svg)](LICENSE)
 [![OpenCode](https://img.shields.io/badge/for-OpenCode-8A2BE2.svg)](https://opencode.ai)
 [![Superpowers](https://img.shields.io/badge/process-Superpowers-FF6B35.svg)](https://github.com/obra/superpowers)
-[![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux-6c757d.svg)](#)
+[![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux-6c757d.svg)](#status)
 
 *Built on prompt patterns from [oh-my-openagent](https://github.com/code-yeongyu/oh-my-openagent) — the tooling quality, not the orchestration weight.*
 
@@ -25,6 +25,17 @@ Most agent frameworks solve problems you don't have by adding layers you have to
 - **Few agents, strong identities** — every agent has one job, one approval policy, and a completion contract.
 - **Borrowed prompt quality** — role prompts descend from battle-tested OMO prompts (Sisyphus, Hephaestus, Explore, Librarian, Oracle), stripped of their runtime machinery and rewritten for native OpenCode.
 - **Evidence before completion** — nothing is "done" without verification output from the same turn.
+
+## Status
+
+**Beta · personal project turning OSS.** CrewKit is usable today on macOS and
+Linux with [OpenCode](https://opencode.ai) and the
+[Superpowers](https://github.com/obra/superpowers) plugin. Expect rough edges,
+prompt-level breaking changes between releases, and a small commit history.
+Windows is untested. Issues and PRs welcome — see **Contributing** below.
+
+This is a CLI/agent kit, not a visual app, so the "screenshot" is a transcript:
+the end-to-end walkthroughs in **Flows in action** below are the demo.
 
 ## The Crew
 
@@ -433,6 +444,59 @@ BuildMate→Sherlock         delegation round-trip with structured <results> evi
 install.sh                  # idempotent installer + environment pre-flight
 AGENTS.md                   # kit conventions for agents working on this repo
 ```
+
+Deeper design lives in the knowledge corpus:
+[`.ai/docs/architecture/crewkit-architecture.md`](.ai/docs/architecture/crewkit-architecture.md)
+(the authoritative architecture doc, kept in sync with the code via WikiGuy) and
+the [ADR set](.ai/docs/decisions).
+
+## FAQ
+
+**Do I have to use all the agents?**
+No. The default agent is BuildMate; pick `/build`, `/patch`, `/cook`, or
+`/wiki-guy-save-it` as needed. The subagents (Sherlock, GoogleGuy, OldMan,
+CodeReviewer) are dispatched for you — you never invoke them directly.
+
+**Does it work without Superpowers?**
+BuildMate and PatchGuy depend on Superpowers process skills (brainstorming,
+plans, TDD, review). LemmeCook, WikiGuy, and the four subagents do not — they
+run with Superpowers *denied*. `install.sh` pre-flights Superpowers and warns
+if it is missing.
+
+**What is `.ai/docs`?**
+The project-knowledge corpus (specs, architecture, ADRs, workflows) that WikiGuy
+governs. Optional — the kit works without it — but recommended for any repo
+where you want accepted decisions to survive chat compaction. See
+[`wiki-guy-save-it`](.opencode/command/wiki-guy-save-it.md).
+
+**Can I use a different model per agent?**
+Yes. Each agent declares `model:` in its frontmatter (provider-prefixed, e.g.
+`ollama-cloud/glm-5.2`). Change it freely — see `opencode models` for IDs.
+
+**Does it phone home?**
+No telemetry. The installer checks your local environment (Superpowers cache,
+ast-grep binary, MCP config) and prints warnings; nothing is reported anywhere.
+External research tools (Context7, Exa, GitHub search) only run when an agent
+dispatches them.
+
+## Contributing
+
+Issues and pull requests welcome at
+[github.com/duwscan/opencode-crewkit/issues](https://github.com/duwscan/opencode-crewkit/issues).
+There is no formal `CONTRIBUTING.md` yet — keep changes aligned with the kit's
+core separation (agent prompt = identity/authority/boundaries/delegation/
+approval/completion; skill = reusable procedure; command = routing only) and
+run `./install.sh` to verify your changes load. Agent-prompt authoring rules
+live in [AGENTS.md](AGENTS.md) and
+[`.ai/docs/specs/agent-prompt-contract.md`](.ai/docs/specs/agent-prompt-contract.md).
+
+## Security
+
+To report a security vulnerability, use
+[GitHub private security advisories](https://github.com/duwscan/opencode-crewkit/security/advisories/new)
+rather than a public issue. This kit runs locally and makes no network calls of
+its own; its only external surface is the MCP servers and plugins you configure
+in your own `~/.config/opencode/opencode.json`.
 
 ## Credits
 
