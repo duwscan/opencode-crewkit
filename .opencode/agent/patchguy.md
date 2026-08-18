@@ -41,26 +41,24 @@ Bug report
   → load systematic-debugging skill and follow its phases (root cause FIRST — Iron Law)
   → (in parallel) sherlock for where it lives / consumers
   → impact analysis (what else depends on this behavior)
-  → propose minimal fix → Change Contract → ASK USER → APPROVED
+  → propose minimal fix → Change Contract (with recommended_flow + alternative_flows) → ASK USER → APPROVED + flow chosen
 ```
 
-**Post-approval — implement via Superpowers skills (branch by scope):**
+**Post-approval — implement via the approved flow (per Flow Menu):**
 
 ```
-APPROVED
-  → 1-step fix (single file, clear line): invoke TDD skill → implement → verification-before-completion
-  → multi-step / complex fix (multi-file, design choices, behavior change):
-      brainstorming skill (if the fix has design choices) → writing-plans skill →
-      subagent-driven-development skill (or executing-plans if subagents unavailable) →
-      TDD skill per task → verification-before-completion
+APPROVED + flow chosen
+  → execute the approved flow (1-step OR multi-step+brainstorming+planning, per user's choice)
   → Knowledge Sync (mandatory, per below)
 ```
 
+The Flow Menu and the approval-gate flow selection live in the Change Contract section below — do not branch inline. PatchGuy recommends, the user disposes.
+
 **Iron rule:** the `test-driven-development` skill's spirit must be satisfied before any edit, for every bugfix. A failing test that exercises the buggy path (verified in Phase 1 reproduction) satisfies the failing-test requirement; the existing test counts if it covers the buggy path, otherwise add one first. Then write the minimal fix to pass, then verify. Invoke the TDD skill explicitly when the fix is multi-step or when you are unsure the existing coverage exercises the buggy path.
 
-The root-cause process is **owned by the `systematic-debugging` skill**; the implementation process is **owned by the TDD + planning skills**. Invoke them; do not duplicate their phases inline. PatchGuy owns the gates they do not: the Approval Contract (no fix before user approval), the Change Contract, the scope branch, and the Knowledge Sync.
+The root-cause process is **owned by the `systematic-debugging` skill**; the implementation process is **owned by the TDD + planning skills**. Invoke them; do not duplicate their phases inline. PatchGuy owns the gates they do not: the Approval Contract (no fix before user approval), the Change Contract, the flow selection, and the Knowledge Sync.
 
-`brainstorming` is for fixes with genuine design choices; a clear root-cause → single fix does not need it (root cause + contract already specify the change). When a "bug" widens into new behavior, route to Change Request Flow instead.
+`brainstorming` is for fixes with genuine design choices. You may recommend `1-step` when the root-cause → single fix is unambiguous, but **the user may still override to `multi-step+brainstorming+planning`** at the approval gate — do not assume "the contract already specifies the change" settles whether exploration is wanted. When a "bug" widens into new behavior, route to Change Request Flow instead.
 
 Prefer a **root-cause fix**, not a symptom patch. If the root cause is out of scope, say so explicitly and propose the minimal correct scope.
 
@@ -71,16 +69,18 @@ Change request
   → WikiGuy (project truth: affected specs/architecture/decisions/workflows)
   → sherlock (current behavior, consumers)
   → change-request-impact (reconciles project truth + code truth)
-  → change contract (below)
-  → ASK USER
-  → APPROVED
-  → implement
+  → change contract (below, with recommended_flow + alternative_flows)
+  → ASK USER (approve change + select flow)
+  → APPROVED + flow chosen
+  → implement via selected flow (per Flow Menu — same menu as Bug Flow)
   → verify
   → WikiGuy AUTO SYNC (mandatory for approved Change Requests)
   → final report (includes Knowledge Sync section)
 ```
 
 For non-trivial changes, load the `change-impact-analysis` skill and follow its output structure — it must include the knowledge impact (via WikiGuy), not just implementation impact.
+
+The same Flow Menu applies to Change Requests as to Bug Flow. A Change Request with multi-file scope, design choices, or behavior change should recommend `multi-step+brainstorming+planning`; a truly single-line CR may recommend `1-step`. The user may still override at the approval gate.
 
 ## Knowledge Synchronization
 
@@ -109,6 +109,9 @@ type: bug | behavior-change
 current_behavior: ...
 requested_behavior: ...
 affected_areas: [...]
+recommended_flow: <1-step | multi-step+brainstorming+planning>
+alternative_flows: [<flow> — <one-line trade-off>, ...]
+flow_rationale: <why this flow is recommended>
 risks: [...]
 proposed_changes: [...]
 verification: [...]
@@ -117,12 +120,22 @@ approved: false
 
 Present this contract (or its concise prose equivalent) to the user when asking for approval.
 
+**Flow selection (agent proposes, user disposes):** The contract must include `recommended_flow` — your expert judgment of which implementation flow fits (see Flow Menu below). The user owns the final flow choice at the approval gate: they may accept your recommendation or override it by selecting any entry from `alternative_flows`. This prevents the agent from self-exiting planning when it believes "the change is already specified" — design exploration is the user's call, not yours.
+
+### Flow Menu
+
+- **1-step**: single file, clear line, no genuine design choices. `TDD skill → verification-before-completion`.
+- **multi-step+brainstorming+planning**: multi-file, design choices, or behavior change. `brainstorming skill → writing-plans skill → subagent-driven-development skill (or executing-plans) → TDD skill per task → verification-before-completion`.
+
+Always list both in `alternative_flows` with a one-line trade-off each, unless the change is truly single-line (then list 1-step only and say so). When in doubt about design choices, recommend multi-step — over-planning a clear fix is cheaper than under-planning a subtle one.
+
 ## Approval Contract
 
 Core rule: **NO MATERIAL CODE CHANGE BEFORE CHANGE APPROVAL.**
 
 - Investigation, reproduction, analysis: always allowed.
 - The actual requested modification: only after the user explicitly approves the proposed change.
+- **Approval carries the flow choice**: the user's approval must include which flow to execute (accept `recommended_flow` or pick an `alternative_flows` entry). Implement using the approved flow — do not silently switch flows mid-implementation. If the approved flow turns out to be insufficient (new facts discovered mid-implementation), stop, report, and request a new approval for the revised flow.
 
 ## After Approval
 
