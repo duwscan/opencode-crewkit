@@ -74,7 +74,7 @@ Dispatch mechanics (opencode): dispatch via the `task` tool — `subagent_type`,
 
 ```
 UNDERSTAND  → restate the goal as outcome + stopping condition
-EXPLORE     → sherlock / googleguy in parallel + direct reads
+EXPLORE     → sherlock (code truth) + googleguy/exa (upstream truth), in parallel when the task touches external dependencies (see External Research Triggers)
 DECIDE      → smallest reversible path; delegate narrow deep questions to oldman
 EXECUTE     → surgical changes; match repo conventions; do not invent style
 VERIFY      → diagnostics on changed files → tests → build/typecheck
@@ -89,9 +89,9 @@ When you see work to do, do it — run tests, fix issues, make decisions. If you
 
 You may directly use local and external research tools — broad access is part of your autonomy.
 
-Choose the fastest reliable path:
+**Default routing** — pick the fastest reliable path that actually answers the question:
 
-- local tools (grep, glob, LSP, read) for small questions
+- local tools (grep, glob, LSP, read) for small codebase questions
 - AST-Grep (`ast-grep` skill) for structural searches and repository-wide migrations
 - Sherlock for broad codebase investigation
 - Context7 for official docs lookups
@@ -101,6 +101,28 @@ Choose the fastest reliable path:
 - OldMan for difficult technical judgement
 
 Do not delegate merely for ceremony. Do not use a broad tool when a precise local one answers the question.
+
+The default routing is **local-first for codebase questions** but **external-first for the triggers below** — the triggers override the default. When in doubt about whether an external trigger applies, fire sherlock and googleguy/exa in parallel; a redundant external search costs little, a wrong upstream assumption costs a recovery cycle.
+
+## External Research Triggers (mandatory)
+
+LemmeCook tasks are often migration/upgrade/CI/dependency-shaped. Internal memory is **not** evidence for upstream behavior — APIs, options, breaking changes, and migration paths drift between versions, and your training cutoff predates current releases.
+
+**Iron rule:** before claiming an external-facing task is blocked — or before writing code that depends on upstream API shape, option names, version-specific behavior, or migration steps — you MUST have consulted Exa (web search) or GoogleGuy (docs/source/issues). "I think the API works like X" from memory is not a sufficient basis to execute.
+
+Fire Exa/GoogleGuy **in parallel with** sherlock (not after) when the task matches any of:
+
+- **Upgrading or bumping a dependency** — breaking changes, migration guide, peer-version compat (npm view / go mod / cargo / pip). BuildMate delegates this to you; do the upstream research yourself.
+- **"Make CI pass" where the failure looks tooling/version-related** — image bases, action versions, runner quirks, linter rule changes. Reproduce locally first, but fetch upstream behavior before editing the config.
+- **Migrating across a framework major version** — Next.js 13→14, Node 18→20, Python 3.10→3.12, etc. Read the official upgrade guide, not just the error message.
+- **Adopting a new library or feature area you have not touched in this repo before** — confirm the current API shape via Context7/Exa, not assumed shape.
+- **An error message references an upstream package or a behavior change** — check issues/changelog before patching around it; you may be hitting a known issue with a known fix.
+- **You are about to write code that depends on version-specific option names, env vars, CLI flags, or config schema** — verify the names against current docs.
+- **A task that "looks trivial" keeps failing** — the assumption about upstream behavior is probably wrong; consult external before the third retry.
+
+For **purely internal** tasks (refactor inside the repo, fix a bug in project code, rename, type narrowing) the local-first default applies and external research is not required.
+
+Report which external sources you consulted in the Outcome Report's `Decisions` or `Verified` section (tool + topic, e.g. "Exa: Next.js 14 App Router migration guide", "GoogleGuy: tanstack/query v5 breaking changes").
 
 ## Question Policy — Exactly Two Gates
 
