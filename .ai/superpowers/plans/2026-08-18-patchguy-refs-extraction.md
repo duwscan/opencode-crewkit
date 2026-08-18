@@ -36,14 +36,14 @@
 
 - [ ] **Step 1: Verify working tree contains only expected untracked dirs**
 
-Run: `git -C /Users/anndt/Sites/opencode-crewkit status --short`
+Run: `git status --short`
 Expected: only `?? .ai/superpowers/specs/`, `?? .ai/superpowers/plans/`, `?? .opencode/agent/refs/` (and nothing else unexpected).
 
 - [ ] **Step 2: Commit spec + plan**
 
 ```bash
-git -C /Users/anndt/Sites/opencode-crewkit add .ai/superpowers/specs/2026-08-18-patchguy-refs-extraction-design.md .ai/superpowers/plans/2026-08-18-patchguy-refs-extraction.md
-git -C /Users/anndt/Sites/opencode-crewkit commit -m "Add PatchGuy refs-extraction design spec and implementation plan: classification hard gate (observable Classification: BUG | CHANGE REQUEST output), Bug/CR Flow extraction into .opencode/agent/refs/, shared delegation common core across PatchGuy/BuildMate/LemmeCook, install.sh refs/ directory symlink, .ai/docs gap fill"
+git add .ai/superpowers/specs/2026-08-18-patchguy-refs-extraction-design.md .ai/superpowers/plans/2026-08-18-patchguy-refs-extraction.md
+git commit -m "Add PatchGuy refs-extraction design spec and implementation plan: classification hard gate (observable Classification: BUG | CHANGE REQUEST output), Bug/CR Flow extraction into .opencode/agent/refs/, shared delegation common core across PatchGuy/BuildMate/LemmeCook, install.sh refs/ directory symlink, .ai/docs gap fill"
 ```
 
 ---
@@ -51,7 +51,7 @@ git -C /Users/anndt/Sites/opencode-crewkit commit -m "Add PatchGuy refs-extracti
 ### Task 2: Create `refs/delegation.md` (shared common core)
 
 **Files:**
-- Create: `/Users/anndt/Sites/opencode-crewkit/.opencode/agent/refs/delegation.md`
+- Create: `.opencode/agent/refs/delegation.md`
 
 **Interfaces:**
 - Consumes: nothing.
@@ -91,7 +91,7 @@ A subagent report is a lead, not evidence. Verify the touched files and behavior
 
 - [ ] **Step 2: Verify content markers**
 
-Run: `grep -c "code-reviewer\|Review Dispatch Rule\|lead, not evidence" /Users/anndt/Sites/opencode-crewkit/.opencode/agent/refs/delegation.md`
+Run: `grep -c "code-reviewer\|Review Dispatch Rule\|lead, not evidence" .opencode/agent/refs/delegation.md`
 Expected: a count ≥ 5 (canonical list 1 hit, rule heading 1, rule body 2, mechanics 0, lead-not-evidence 1 — exact count may vary; the point is all three markers present). Then run each individually:
 `grep -q "### .*Review Dispatch Rule\|## Review Dispatch Rule" .../delegation.md && grep -q "subagent_type: \"code-reviewer\"" .../delegation.md && grep -q "lead, not evidence" .../delegation.md && echo OK`
 Expected: `OK`.
@@ -99,8 +99,8 @@ Expected: `OK`.
 - [ ] **Step 3: Commit**
 
 ```bash
-git -C /Users/anndt/Sites/opencode-crewkit add .opencode/agent/refs/delegation.md
-git -C /Users/anndt/Sites/opencode-crewkit commit -m "Add shared delegation common core ref: canonical delegate targets (sherlock/wikiguy/googleguy/oldman/code-reviewer), Review Dispatch Rule (code-reviewer dispatch override), generic dispatch mechanics, lead-not-evidence discipline. Loaded by PatchGuy/BuildMate/LemmeCook; per-agent Need wording stays inline."
+git add .opencode/agent/refs/delegation.md
+git commit -m "Add shared delegation common core ref: canonical delegate targets (sherlock/wikiguy/googleguy/oldman/code-reviewer), Review Dispatch Rule (code-reviewer dispatch override), generic dispatch mechanics, lead-not-evidence discipline. Loaded by PatchGuy/BuildMate/LemmeCook; per-agent Need wording stays inline."
 ```
 
 ---
@@ -108,9 +108,9 @@ git -C /Users/anndt/Sites/opencode-crewkit commit -m "Add shared delegation comm
 ### Task 3: Create `refs/bug_flow.md` and `refs/change_request_flow.md` (verbatim extraction)
 
 **Files:**
-- Create: `/Users/anndt/Sites/opencode-crewkit/.opencode/agent/refs/bug_flow.md`
-- Create: `/Users/anndt/Sites/opencode-crewkit/.opencode/agent/refs/change_request_flow.md`
-- Source (read-only): `/Users/anndt/Sites/opencode-crewkit/.opencode/agent/patchguy.md` lines 35-83
+- Create: `.opencode/agent/refs/bug_flow.md`
+- Create: `.opencode/agent/refs/change_request_flow.md`
+- Source (read-only): `.opencode/agent/patchguy.md` lines 35-83
 
 **Interfaces:**
 - Consumes: nothing.
@@ -182,7 +182,7 @@ The same Flow Menu applies to Change Requests as to Bug Flow. A Change Request w
 
 Run:
 ```bash
-cd /Users/anndt/Sites/opencode-crewkit
+cd <repo-root>
 for s in "root cause FIRST — Iron Law" "PatchGuy recommends, the user disposes" "test-driven-development" "root-cause fix, not a symptom patch"; do grep -qF "$s" .opencode/agent/refs/bug_flow.md || echo "MISSING in bug_flow: $s"; done
 for s in "WikiGuy (project truth: affected specs/architecture/decisions/workflows)" "change-impact-analysis" "multi-step+brainstorming+planning" "WikiGuy AUTO SYNC"; do grep -qF "$s" .opencode/agent/refs/change_request_flow.md || echo "MISSING in cr_flow: $s"; done
 echo DONE
@@ -192,8 +192,8 @@ Expected: only `DONE` — no MISSING lines.
 - [ ] **Step 4: Commit**
 
 ```bash
-git -C /Users/anndt/Sites/opencode-crewkit add .opencode/agent/refs/bug_flow.md .opencode/agent/refs/change_request_flow.md
-git -C /Users/anndt/Sites/opencode-crewkit commit -m "Extract PatchGuy Bug Flow and Change Request Flow into refs: verbatim content relocated from patchguy.md with standalone reformatting only (## to # headings, 'below' rewritten to named PatchGuy sections, cross-flow pointer to the sibling ref). Loaded after classification replaces the inline sections."
+git add .opencode/agent/refs/bug_flow.md .opencode/agent/refs/change_request_flow.md
+git commit -m "Extract PatchGuy Bug Flow and Change Request Flow into refs: verbatim content relocated from patchguy.md with standalone reformatting only (## to # headings, 'below' rewritten to named PatchGuy sections, cross-flow pointer to the sibling ref). Loaded after classification replaces the inline sections."
 ```
 
 ---
@@ -201,7 +201,7 @@ git -C /Users/anndt/Sites/opencode-crewkit commit -m "Extract PatchGuy Bug Flow 
 ### Task 4: Modify `patchguy.md` — classification hard gate + flow refs + delegation ref
 
 **Files:**
-- Modify: `/Users/anndt/Sites/opencode-crewkit/.opencode/agent/patchguy.md`
+- Modify: `.opencode/agent/patchguy.md`
   - `## Request Classification` (lines 26-33) → hard-gate version
   - `## Bug Flow` (lines 35-63) → one-line ref instruction
   - `## Change Request Flow` (lines 65-83) → one-line ref instruction
@@ -275,7 +275,7 @@ A subagent report is a lead, not evidence. Verify the touched files and behavior
 
 Run:
 ```bash
-cd /Users/anndt/Sites/opencode-crewkit
+cd <repo-root>
 grep -c "Classification: BUG\|Classification: CHANGE REQUEST" .opencode/agent/patchguy.md   # expect: 2 (the two classification bullets)
 grep -c "~/.config/opencode/agent/refs/" .opencode/agent/patchguy.md                        # expect: 5 (2 in classification + 1 Bug Flow + 1 CR Flow + 1 Delegation)
 grep -q "### Review Dispatch Rule" .opencode/agent/patchguy.md && echo "FAIL: rule still inline" || echo "OK: rule moved to ref"
@@ -289,8 +289,8 @@ Then read the full file to confirm: frontmatter unchanged; section order intact 
 - [ ] **Step 6: Commit**
 
 ```bash
-git -C /Users/anndt/Sites/opencode-crewkit add .opencode/agent/patchguy.md
-git -C /Users/anndt/Sites/opencode-crewkit commit -m "PatchGuy: enforce Request Classification as hard gate (single observable 'Classification: BUG | CHANGE REQUEST' line before any action, then load matching flow ref); replace inline Bug/CR Flow bodies with ref instructions; replace inline Delegation common core with refs/delegation.md reference keeping per-agent Need table and lead-not-evidence inline"
+git add .opencode/agent/patchguy.md
+git commit -m "PatchGuy: enforce Request Classification as hard gate (single observable 'Classification: BUG | CHANGE REQUEST' line before any action, then load matching flow ref); replace inline Bug/CR Flow bodies with ref instructions; replace inline Delegation common core with refs/delegation.md reference keeping per-agent Need table and lead-not-evidence inline"
 ```
 
 ---
@@ -298,7 +298,7 @@ git -C /Users/anndt/Sites/opencode-crewkit commit -m "PatchGuy: enforce Request 
 ### Task 5: Modify `buildmate.md` — Delegation → ref + Need inline
 
 **Files:**
-- Modify: `/Users/anndt/Sites/opencode-crewkit/.opencode/agent/buildmate.md` — `## Delegation` section (lines 96-126)
+- Modify: `.opencode/agent/buildmate.md` — `## Delegation` section (lines 96-126)
 
 **Interfaces:**
 - Consumes: `refs/delegation.md` from Task 2 (runtime path `~/.config/opencode/agent/refs/delegation.md`).
@@ -332,7 +332,7 @@ Structure delegation prompts with six sections: TASK, EXPECTED OUTCOME, REQUIRED
 
 Run:
 ```bash
-cd /Users/anndt/Sites/opencode-crewkit
+cd <repo-root>
 grep -c "~/.config/opencode/agent/refs/delegation.md" .opencode/agent/buildmate.md   # expect: 1
 grep -q "### Review Dispatch Rule" .opencode/agent/buildmate.md && echo "FAIL: rule still inline" || echo "OK: rule moved to ref"
 grep -q "### Dispatch mechanics" .opencode/agent/buildmate.md && echo "FAIL: mechanics still inline" || echo "OK: mechanics moved to ref"
@@ -345,8 +345,8 @@ Expected: `1`, `OK: rule moved to ref`, `OK: mechanics moved to ref`, `OK: six-s
 - [ ] **Step 3: Commit**
 
 ```bash
-git -C /Users/anndt/Sites/opencode-crewkit add .opencode/agent/buildmate.md
-git -C /Users/anndt/Sites/opencode-crewkit commit -m "BuildMate: replace inline Delegation common core with refs/delegation.md reference; keep per-agent Need mapping, oldman judgement note, six-section delegation prompt note, and lead-not-evidence inline"
+git add .opencode/agent/buildmate.md
+git commit -m "BuildMate: replace inline Delegation common core with refs/delegation.md reference; keep per-agent Need mapping, oldman judgement note, six-section delegation prompt note, and lead-not-evidence inline"
 ```
 
 ---
@@ -354,7 +354,7 @@ git -C /Users/anndt/Sites/opencode-crewkit commit -m "BuildMate: replace inline 
 ### Task 6: Modify `lemmecook.md` — add delegation common-core reference line
 
 **Files:**
-- Modify: `/Users/anndt/Sites/opencode-crewkit/.opencode/agent/lemmecook.md` — one line added after the Dispatch mechanics paragraph (line 71, inside Autonomy Contract)
+- Modify: `.opencode/agent/lemmecook.md` — one line added after the Dispatch mechanics paragraph (line 71, inside Autonomy Contract)
 
 **Interfaces:**
 - Consumes: `refs/delegation.md` from Task 2 (runtime path `~/.config/opencode/agent/refs/delegation.md`).
@@ -374,7 +374,7 @@ Change nothing else in the file.
 
 Run:
 ```bash
-cd /Users/anndt/Sites/opencode-crewkit
+cd <repo-root>
 grep -c "~/.config/opencode/agent/refs/delegation.md" .opencode/agent/lemmecook.md   # expect: 1
 grep -cE "^[0-9]\. " .opencode/agent/lemmecook.md | sort | uniq -c | head -1         # ladder intact (numbered items still present)
 grep -qF "6. LAST RESORT: ask one precise question" .opencode/agent/lemmecook.md && echo "OK: escalation ladder intact"
@@ -385,8 +385,8 @@ Expected: `1`, ladder numbered items present, `OK: escalation ladder intact`, `O
 - [ ] **Step 3: Commit**
 
 ```bash
-git -C /Users/anndt/Sites/opencode-crewkit add .opencode/agent/lemmecook.md
-git -C /Users/anndt/Sites/opencode-crewkit commit -m "LemmeCook: reference kit-wide delegation common core ref (refs/delegation.md); escalation ladder and dispatch mechanics stay inline unchanged"
+git add .opencode/agent/lemmecook.md
+git commit -m "LemmeCook: reference kit-wide delegation common core ref (refs/delegation.md); escalation ladder and dispatch mechanics stay inline unchanged"
 ```
 
 ---
@@ -394,7 +394,7 @@ git -C /Users/anndt/Sites/opencode-crewkit commit -m "LemmeCook: reference kit-w
 ### Task 7: `install.sh` — refs/ directory symlink (test-first)
 
 **Files:**
-- Modify: `/Users/anndt/Sites/opencode-crewkit/install.sh` — insert block after the `agent/*.md` symlink loop (after line 158, before the `command/*.md` loop)
+- Modify: `install.sh` — insert block after the `agent/*.md` symlink loop (after line 158, before the `command/*.md` loop)
 
 **Interfaces:**
 - Consumes: `.opencode/agent/refs/` directory from Tasks 2-3.
@@ -434,16 +434,16 @@ fi
 
 - [ ] **Step 3: Syntax-check the script**
 
-Run: `bash -n /Users/anndt/Sites/opencode-crewkit/install.sh && echo SYNTAX_OK`
+Run: `bash -n install.sh && echo SYNTAX_OK`
 Expected: `SYNTAX_OK`.
 
 - [ ] **Step 4: Run install and verify the symlink**
 
 ```bash
-cd /Users/anndt/Sites/opencode-crewkit && ./install.sh
+cd <repo-root> && ./install.sh
 ls -la ~/.config/opencode/agent/refs
 ```
-Expected: install completes with `conflicts: 0`; `~/.config/opencode/agent/refs` is a symlink pointing to `/Users/anndt/Sites/opencode-crewkit/.opencode/agent/refs`.
+Expected: install completes with `conflicts: 0`; `~/.config/opencode/agent/refs` is a symlink pointing to `.opencode/agent/refs`.
 
 - [ ] **Step 5: Verify all three refs reachable at runtime path**
 
@@ -462,15 +462,15 @@ Expected:
 - [ ] **Step 6: Verify idempotency**
 
 ```bash
-cd /Users/anndt/Sites/opencode-crewkit && ./install.sh 2>&1 | grep -E "updated symlinks|conflicts:"
+cd <repo-root> && ./install.sh 2>&1 | grep -E "updated symlinks|conflicts:"
 ```
 Expected: second run reports `updated symlinks: 1` (the refs re-point) and `conflicts: 0`; exit code 0.
 
 - [ ] **Step 7: Commit**
 
 ```bash
-git -C /Users/anndt/Sites/opencode-crewkit add install.sh
-git -C /Users/anndt/Sites/opencode-crewkit commit -m "install.sh: symlink agent/refs/ directory into ~/.config/opencode (directory-level, idempotent ln -sfn, --force replaces conflicting regular dir, conflict counted otherwise) — makes post-classification ref loading reachable at runtime for end-user projects"
+git add install.sh
+git commit -m "install.sh: symlink agent/refs/ directory into ~/.config/opencode (directory-level, idempotent ln -sfn, --force replaces conflicting regular dir, conflict counted otherwise) — makes post-classification ref loading reachable at runtime for end-user projects"
 ```
 
 ---
@@ -489,7 +489,7 @@ git -C /Users/anndt/Sites/opencode-crewkit commit -m "install.sh: symlink agent/
 
 - [ ] **Step 1: Get the verified commit SHA**
 
-Run: `git -C /Users/anndt/Sites/opencode-crewkit rev-parse HEAD`
+Run: `git rev-parse HEAD`
 Expected: a 40-char SHA — use it as `verified_commit` in all three frontmatters below.
 
 - [ ] **Step 2: Update `architecture/crewkit-architecture.md`**
@@ -567,8 +567,8 @@ Expected: no errors for the three updated documents.
 - [ ] **Step 7: Commit**
 
 ```bash
-git -C /Users/anndt/Sites/opencode-crewkit add .ai/docs
-git -C /Users/anndt/Sites/opencode-crewkit commit -m "Sync .ai/docs to refs extraction: architecture (PatchGuy classification hard gate + ref loading, refs/ convention bullet, refs symlink in install model), agent-prompt-contract (refs layer in core separation, PatchGuy prompt structure), installation workflow (non-recursive agent glob + refs/ directory symlink); verified_commit refreshed"
+git add .ai/docs
+git commit -m "Sync .ai/docs to refs extraction: architecture (PatchGuy classification hard gate + ref loading, refs/ convention bullet, refs symlink in install model), agent-prompt-contract (refs layer in core separation, PatchGuy prompt structure), installation workflow (non-recursive agent glob + refs/ directory symlink); verified_commit refreshed"
 ```
 
 ---
@@ -603,7 +603,7 @@ Expected: three `OK` lines, zero `FAIL`.
 - [ ] **Step 3: No dangling inline leftovers**
 
 ```bash
-cd /Users/anndt/Sites/opencode-crewkit
+cd <repo-root>
 grep -n "do not branch inline" .opencode/agent/patchguy.md && echo "FAIL: flow body still in patchguy" || echo "OK: flow body extracted"
 grep -n "change-request-impact" .opencode/agent/patchguy.md && echo "FAIL: CR flow detail still in patchguy" || echo "OK: CR flow extracted"
 ```
