@@ -17,7 +17,7 @@ sources:
 x_wikiguy:
   knowledge_kind: Architecture
   authority: descriptive
-  verified_commit: 96e66ba4cf865cbae39707f6a0b2fab526fb3ded
+  verified_commit: 42ed4aa88a50df868e9a27fc1f98b232355de434
   covers:
     - .opencode/agent
     - .opencode/command
@@ -27,7 +27,7 @@ x_wikiguy:
     - install.sh
 generated:
   by: wikiguy
-  date: 2026-08-17
+  date: 2026-08-18
 ---
 
 # CrewKit Architecture
@@ -117,7 +117,7 @@ WikiGuy (`mode: all`) vừa user-facing (direct mode: reconciliation questions a
 ## Luồng chính
 
 - **BuildMate**: explore → design → ⏸ approval gate (material design decisions) → Superpowers plan → TDD → verify → code-reviewer dispatch
-- **PatchGuy**: classify (bug vs change request) → sherlock evidence → root cause / impact → ⏸ approval → implement → verify → **WikiGuy auto-sync** (bắt buộc cho change request)
+- **PatchGuy**: classify (bug vs change request) → sherlock/WikiGuy evidence → root cause / impact → change contract (recommended_flow + alternative_flows) → ⏸ approval (user chọn flow: 1-step | multi-step+brainstorming+planning) → implement theo flow đã chọn (Flow Menu) → verify → **WikiGuy auto-sync** (bắt buộc cho change request)
 - **LemmeCook**: goal → explore → execute → verify → outcome report (bắt buộc) → Q1 knowledge impact → Q2 apply wiki plan
 - **WikiGuy**: query → wiki_search/wiki_read → classify claims → Sherlock verification → freshness → trả lời hoặc báo conflict
 

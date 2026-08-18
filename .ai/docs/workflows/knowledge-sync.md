@@ -16,7 +16,7 @@ sources:
 x_wikiguy:
   knowledge_kind: Workflow
   authority: descriptive
-  verified_commit: 96e66ba4cf865cbae39707f6a0b2fab526fb3ded
+  verified_commit: 42ed4aa88a50df868e9a27fc1f98b232355de434
   covers:
     - .opencode/agent/wikiguy.md
     - .opencode/agent/lemmecook.md
@@ -24,7 +24,7 @@ x_wikiguy:
     - .opencode/command/wiki-guy-save-it.md
 generated:
   by: wikiguy
-  date: 2026-08-17
+  date: 2026-08-18
 ---
 
 # Workflow: Knowledge Sync vào `.ai/docs`

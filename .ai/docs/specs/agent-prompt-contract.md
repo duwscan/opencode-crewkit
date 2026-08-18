@@ -15,7 +15,7 @@ sources:
 x_wikiguy:
   knowledge_kind: Specification
   authority: normative
-  verified_commit: 96e66ba4cf865cbae39707f6a0b2fab526fb3ded
+  verified_commit: 42ed4aa88a50df868e9a27fc1f98b232355de434
   covers:
     - .opencode/agent
     - .opencode/command
@@ -23,7 +23,7 @@ x_wikiguy:
     - AGENTS.md
 generated:
   by: wikiguy
-  date: 2026-08-17
+  date: 2026-08-18
 ---
 
 # Agent Prompt Contract
