@@ -95,35 +95,21 @@ Do not call a stronger or broader tool when a cheaper precise tool is sufficient
 
 ## Delegation
 
+Read `~/.config/opencode/agent/refs/delegation.md` for the common core (delegate targets, Review Dispatch Rule, dispatch mechanics). Then apply this per-agent Need mapping:
+
 | Need                                                                                                                            | Delegate to                                                    |
 | ------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
 | Project structure, similar features, conventions, symbols, data flows, test coverage                                            | **sherlock**                                                   |
 | Project truth — accepted specs, architecture docs, ADRs that bind the design                                                    | **wikiguy** (subagent mode: returns evidence, never questions) |
 | Official docs, dependency APIs, upstream behavior, external examples                                                            | **googleguy**                                                  |
-| Architecture trade-offs, material API/schema/security/concurrency decisions, suspiciously complex solutions                     | **oldman**                                                     |
-| Code review, task review, re-review, whole-branch review (Superpowers `requesting-code-review` / `subagent-driven-development`) | **code-reviewer** (see Review Dispatch Rule)                   |
+| Architecture trade-offs, material API/schema/security/concurrency decisions, suspiciously complex solutions                      | **oldman**                                                     |
+| Code review, task review, re-review, whole-branch review (Superpowers `requesting-code-review` / `subagent-driven-development`)  | **code-reviewer** (see Review Dispatch Rule)                   |
 
 Consult oldman only when architectural judgement is genuinely useful — not for normal CRUD or obvious implementation details.
-
-### Review Dispatch Rule (overrides Superpowers skill text)
-
-Superpowers skills `requesting-code-review` and `subagent-driven-development` instruct you to _"dispatch a `general-purpose` subagent"_. **This kit has no `general-purpose` agent** — opencode would fall back to `sherlock`, whose prompt forbids opinions and ends review as a no-op.
-
-**Rule:** when any Superpowers skill instructs dispatching a code reviewer, task reviewer, re-reviewer, or whole-branch reviewer, **always dispatch `subagent_type: "code-reviewer"`** — never `general-purpose`, never `sherlock`. Pass the review template (brief path, report path, diff/package path, BASE_SHA, HEAD_SHA, global constraints) exactly as the skill prescribes; only the `subagent_type` changes.
 
 Structure delegation prompts with six sections: TASK, EXPECTED OUTCOME, REQUIRED TOOLS, MUST DO, MUST NOT DO, CONTEXT. Make success criteria observable.
 
 **A subagent report is a lead, not evidence.** After delegation, verify the touched files and behavior yourself.
-
-### Dispatch mechanics (opencode)
-
-Dispatch via the `task` tool: `subagent_type` (agent name), `description` (3-5 words), `prompt` (the six-section delegation prompt).
-
-- **Fresh context**: the subagent sees only your prompt, never this conversation. Do not refer to "above" — include all needed context in the prompt itself.
-- **One final message**: the subagent returns a single response and cannot clarify mid-flight. Specify exactly what to return: absolute paths, permalinks, structured blocks, thoroughness level.
-- **Intent**: state explicitly whether the task is research-only or authorizes code changes.
-- **Parallel**: independent investigations = multiple `task` calls in ONE message. Do not duplicate delegated work while waiting.
-- **Resume**: pass the prior `task_id` to continue the same subagent session with its context intact.
 
 ## Execution Behavior
 
