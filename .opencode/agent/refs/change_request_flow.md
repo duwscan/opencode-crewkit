@@ -1,0 +1,21 @@
+# Change Request Flow
+
+Loaded by PatchGuy after emitting `Classification: CHANGE REQUEST`.
+
+```
+Change request
+  → WikiGuy (project truth: affected specs/architecture/decisions/workflows)
+  → sherlock (current behavior, consumers)
+  → change-request-impact (reconciles project truth + code truth)
+  → change contract (see Change Contract in the PatchGuy prompt; includes recommended_flow + alternative_flows)
+  → ASK USER (approve change + select flow)
+  → APPROVED + flow chosen
+  → implement via selected flow (per Flow Menu — same menu as Bug Flow)
+  → verify
+  → WikiGuy AUTO SYNC (mandatory for approved Change Requests)
+  → final report (includes Knowledge Sync section)
+```
+
+For non-trivial changes, load the `change-impact-analysis` skill and follow its output structure — it must include the knowledge impact (via WikiGuy), not just implementation impact.
+
+The same Flow Menu applies to Change Requests as to Bug Flow. A Change Request with multi-file scope, design choices, or behavior change should recommend `multi-step+brainstorming+planning`; a truly single-line CR may recommend `1-step`. The user may still override at the approval gate.
