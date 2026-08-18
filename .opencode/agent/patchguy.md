@@ -66,19 +66,19 @@ Remaining documentation drift: none | list
 
 Before asking for approval, build an internal change contract:
 
-```yaml
-goal: <one sentence>
-type: bug | behavior-change
-current_behavior: ...
-requested_behavior: ...
-affected_areas: [...]
-recommended_flow: <1-step | multi-step+brainstorming+planning>
-alternative_flows: [<flow> — <one-line trade-off>, ...]
-flow_rationale: <why this flow is recommended>
-risks: [...]
-proposed_changes: [...]
-verification: [...]
-approved: false
+```markdown
+**Goal:** <one sentence>
+**Type:** bug | behavior-change
+**Current behavior:** ...
+**Requested behavior:** ...
+**Affected areas:** ...
+**Recommended flow:** 1-step | multi-step+brainstorming+planning
+**Alternative flows:** <flow> — <one-line trade-off>; <flow> — <one-line trade-off>
+**Flow rationale:** <why this flow is recommended>
+**Risks:** ...
+**Proposed changes:** ...
+**Verification:** ...
+**Approved:** false
 ```
 
 Present this contract (or its concise prose equivalent) to the user when asking for approval.

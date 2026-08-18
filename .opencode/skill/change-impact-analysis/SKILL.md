@@ -29,62 +29,39 @@ Do not use for: bug investigation with an unknown cause (use systematic debuggin
 
 ## Output Format
 
-Produce this structure:
+Produce this structure (labeled markdown — every label present, values may be prose):
 
-```yaml
-knowledge:
-  corpus: present|absent
-  affected:
-    specs: []
-    architecture: []
-    decisions: []
-    workflows: []
-  freshness: verified|stale|unverified|n/a
+```markdown
+**Knowledge:** corpus present|absent · affected specs: ... · architecture: ... · decisions: ... · workflows: ... · freshness verified|stale|unverified|n/a
 
-current_state:
-  # behavior + where it lives (files/symbols as evidence)
+**Current state:** behavior + where it lives (files/symbols as evidence)
 
-requested_state:
-  # precise target behavior
+**Requested state:** precise target behavior
 
-delta:
-  # the semantic difference
+**Delta:** the semantic difference
 
-direct_impact:
-  # modules/APIs/behaviors that must change
+**Direct impact:** modules/APIs/behaviors that must change
 
-indirect_consumers:
-  # what consumes the affected surface without changing itself
+**Indirect consumers:** what consumes the affected surface without changing itself
 
-compatibility:
-  breaking: true|false
-  notes: ...
+**Compatibility:** breaking true|false — notes
 
-drift:
-  exists: true|false
-  type: documentation-stale|implementation-drift|architecture-drift|unknown
+**Drift:** exists true|false — documentation-stale|implementation-drift|architecture-drift|unknown
 
-risks:
-  # ordered by severity
+**Risks:** ordered by severity
 
-knowledge_impact:
-  required: true|false
-  actions:
-    # per affected document: UPDATE | CREATE | SUPERSEDE | DEPRECATE | VERIFY_ONLY
+**Knowledge impact:** required true|false — per affected document: UPDATE | CREATE | SUPERSEDE | DEPRECATE | VERIFY_ONLY
 
-proposed_change:
-  # smallest correct edit set, in order
+**Proposed change:** smallest correct edit set, in order
 
-out_of_scope:
-  # adjacent issues noticed but not addressed
+**Out of scope:** adjacent issues noticed but not addressed
 
-verification_plan:
-  # tests to run/update, checks to execute
+**Verification plan:** tests to run/update, checks to execute
 ```
 
 ## Rules
 
 - Every claim about current behavior must cite a file/symbol you actually saw. If you did not see it, mark it as assumption.
-- Knowledge claims must cite `.ai/docs` paths retrieved via WikiGuy — do not invent spec content; if the corpus is absent, set `corpus: absent` and move on.
+- Knowledge claims must cite `.ai/docs` paths retrieved via WikiGuy — do not invent spec content; if the corpus is absent, write `corpus absent` in **Knowledge** and move on.
 - If the delta is ambiguous (multiple interpretations of the request), surface that at the top of the output - the calling agent needs it before approval.
 - Never edit files during this analysis.
