@@ -157,6 +157,27 @@ for f in "$SRC"/agent/*.md; do
   link_one "$f" "$DEST/agent/$(basename "$f")"
 done
 
+# Symlink the agent/refs/ directory (extracted prompt fragments loaded by agents post-classification).
+# Directory-level symlink so any new ref file auto-propagates without editing install.sh.
+if [[ -d "$SRC/agent/refs" ]]; then
+  if [[ -L "$DEST/agent/refs" ]]; then
+    ln -sfn "$SRC/agent/refs" "$DEST/agent/refs"
+    updated=$((updated + 1))
+  elif [[ -e "$DEST/agent/refs" ]]; then
+    if [[ "$FORCE" == "--force" ]]; then
+      rm -rf "$DEST/agent/refs"
+      ln -sfn "$SRC/agent/refs" "$DEST/agent/refs"
+      created=$((created + 1))
+    else
+      echo "CONFLICT: $DEST/agent/refs exists (not a symlink). Use --force to replace."
+      conflicts=$((conflicts + 1))
+    fi
+  else
+    ln -sfn "$SRC/agent/refs" "$DEST/agent/refs"
+    created=$((created + 1))
+  fi
+fi
+
 for f in "$SRC"/command/*.md; do
   link_one "$f" "$DEST/command/$(basename "$f")"
 done
