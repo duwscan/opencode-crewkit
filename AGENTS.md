@@ -39,7 +39,10 @@ per-file symlinks (run `./install.sh`).
 │   └── superpowers-gate.ts strips superpowers bootstrap from non-superpowers agents (strip-list, allow-by-default)
 └── skill/
     ├── ast-grep/SKILL.md
-    └── change-impact-analysis/SKILL.md
+    ├── bug-flow/SKILL.md
+    ├── change-impact-analysis/SKILL.md
+    ├── change-request-flow/SKILL.md
+    └── delegation-policy/SKILL.md
 ```
 
 Native `build` and `plan` are disabled via stub files (`disable: true`). With `build`

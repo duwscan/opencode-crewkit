@@ -10,18 +10,16 @@ tags:
 sources:
   - AGENTS.md
   - .opencode/agent/**
-  - .opencode/refs/**
-  - .opencode/command/**
   - .opencode/skill/**
+  - .opencode/command/**
 x_wikiguy:
   knowledge_kind: Specification
   authority: normative
-  verified_commit: a1f93fff6e5bb8ea11e4928259b3046816e1c2fb
+  verified_commit: cd4cc39af1aac97220667fa6f930041dbf9ed00b
   covers:
     - .opencode/agent
-    - .opencode/refs
-    - .opencode/command
     - .opencode/skill
+    - .opencode/command
     - AGENTS.md
 generated:
   by: wikiguy
@@ -35,10 +33,10 @@ Hợp đồng chuẩn tắc này ràng buộc cách soạn mọi thành phần t
 ## 1. Phân tách core (bất khả xâm phạm)
 
 - **Agent prompt** = identity, authority, boundaries, delegation policy, approval policy, completion contract
-- **Skill** = reusable procedure
+- **Skill** = reusable procedure (kit skills: `ast-grep`, `bug-flow`, `change-request-flow`, `delegation-policy`, `change-impact-analysis`; Superpowers external process skills)
 - **Command** = user-facing entrypoint (routing only)
 - **Repository specifics** = AGENTS.md của dự án, không bao giờ trong prompt
-- **Refs** (`.opencode/refs/`, kit-level resource ngang hàng agent/command/skill/plugin) = prompt fragments load theo mode hoặc dùng chung: flows load sau classification (PatchGuy hard gate), delegation common core load theo nhu cầu; runtime path `~/.config/opencode/refs/<name>.md` (symlinked bởi install.sh); per-agent wording (Need mapping) giữ inline trong prompt
+- **Refs** (đã bỏ) — prompt fragments dùng chung (mode flows, delegation common core) giờ sống trong `.opencode/skill/` dạng OpenCode skills: `bug-flow` + `change-request-flow` (load sau classification PatchGuy hard gate qua `skill("bug-flow")` / `skill("change-request-flow")`), `delegation-policy` (load khi delegate qua `skill("delegation-policy")`); per-agent wording (Need mapping) giữ inline trong prompt
 
 Cấm: duplicate cùng một workflow trong agent prompt VÀ skill/command.
 
@@ -79,9 +77,11 @@ Stub disable dùng `disable: true` và không cần model.
 | WikiGuy / GoogleGuy / OldMan | `skill: false` (tắt hẳn) | n/a |
 | CodeReviewer | bật | `permission.skill` default-deny — allow đúng `requesting-code-review` + `receiving-code-review` (xem ADR-005) |
 
+Kit skills (`bug-flow`, `change-request-flow`, `delegation-policy`, `ast-grep`, `change-impact-analysis`) available cho mọi agent có skill tool bật, trừ khi bị deny qua `permission.skill` patterns.
+
 ## 6. Cấu trúc prompt
 
-- BuildMate/PatchGuy: intent classification (PatchGuy: classification hard gate — output `Classification: BUG | CHANGE REQUEST` trước mọi action rồi load ref flow tương ứng từ `refs/`), outcome/evidence-first, approval contract tường minh, delegation policy (common core trong `refs/delegation.md`, Need mapping inline), verification discipline
+- BuildMate/PatchGuy: intent classification (PatchGuy: classification hard gate — output `Classification: BUG | CHANGE REQUEST` trước mọi action rồi load skill flow tương ứng `skill("bug-flow")` / `skill("change-request-flow")`), outcome/evidence-first, approval contract tường minh, delegation policy (`skill("delegation-policy")` cho common core, Need mapping inline), verification discipline
 - LemmeCook: autonomy contract, forbidden questions, operating loop, đúng hai post-completion knowledge gates, completion report bắt buộc
 - WikiGuy: knowledge model (kinds, authority, spec lifecycle, doc states), query flow, direct/subagent modes, write discipline, completion report
 - Sherlock: `<analysis>` intent block, `<results>` structured output, success/failure criteria, stop conditions

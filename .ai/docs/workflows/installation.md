@@ -13,7 +13,7 @@ sources:
 x_wikiguy:
   knowledge_kind: Workflow
   authority: descriptive
-  verified_commit: a1f93fff6e5bb8ea11e4928259b3046816e1c2fb
+  verified_commit: cd4cc39af1aac97220667fa6f930041dbf9ed00b
   covers:
     - install.sh
     - .opencode/GLOBAL-RULES.md
@@ -35,11 +35,11 @@ Người dùng chạy `./install.sh` (hoặc `./install.sh --force`) trong repo,
 1. **Resolve paths**: `KIT_DIR` = thư mục repo; `SRC` = `$KIT_DIR/.opencode`; `DEST` = `~/.config/opencode`.
 2. **Symlink từng file** (qua `link_one`):
    - Mọi `agent/*.md` → `$DEST/agent/` (glob không đệ quy — không nhận subdirectory)
-   - Cả thư mục `refs/` → `$DEST/refs` (directory-level symlink riêng, kit-level resource ngang hàng agent/ — ref files auto-propagate; `--force` thay regular dir xung đột). Khi nâng cấp từ bản có `agent/refs/` cũ, install tự dọn symlink `$DEST/agent/refs` lửng lơ.
    - Mọi `command/*.md` → `$DEST/command/`
-   - Mọi `skill/*/SKILL.md` → `$DEST/skill/<name>/SKILL.md`
+   - Mọi `skill/*/SKILL.md` → `$DEST/skill/<name>/SKILL.md` (glob nhận subdirectory — kit skills: ast-grep, bug-flow, change-impact-analysis, change-request-flow, delegation-policy)
    - Mọi `plugin/*.ts` → `$DEST/plugin/`
    - Idempotent: symlink có sẵn được re-point (`ln -sfn`) → action `update`; file chưa có → `create`; **regular file xung đột** → báo CONFLICT, chỉ thay nếu `--force` (sau khi người dùng xác nhận).
+   - Cleanup khi nâng cấp: nếu `$DEST/refs` là symlink từ bản có refs/ cũ, install tự dọn (refs moved sang skills/).
 3. **Global rules** (`append_global_rules`): đảm bảo block `<!-- crewkit:global-rules:begin -->` ... `<!-- crewkit:global-rules:end -->` tồn tại trong `$DEST/AGENTS.md` (tạo mới / refresh nội dung / append nếu thiếu). Block chứa Superpowers artifact redirect (`.ai/superpowers/`) và documentation ownership (`.ai/docs/`, WikiGuy).
 4. **Pre-flight checks**:
    - `check_superpowers`: plugin Superpowers được cấu hình trong `opencode.json(c)` và package đã cache (`~/.cache/opencode/packages/superpowers@*`)

@@ -11,20 +11,18 @@ sources:
   - AGENTS.md
   - README.md
   - .opencode/agent/**
-  - .opencode/refs/**
+  - .opencode/skill/**
   - .opencode/command/**
   - .opencode/plugin/**
-  - .opencode/skill/**
 x_wikiguy:
   knowledge_kind: Architecture
   authority: descriptive
-  verified_commit: a1f93fff6e5bb8ea11e4928259b3046816e1c2fb
+  verified_commit: cd4cc39af1aac97220667fa6f930041dbf9ed00b
   covers:
     - .opencode/agent
-    - .opencode/refs
+    - .opencode/skill
     - .opencode/command
     - .opencode/plugin
-    - .opencode/skill
     - AGENTS.md
     - install.sh
 generated:
@@ -34,7 +32,7 @@ generated:
 
 # CrewKit Architecture
 
-OpenCode CrewKit là một hệ thống agent tối giản, native-first cho [OpenCode](https://opencode.ai): bốn primary agents, một knowledge governor, bốn intelligence subagents, hai custom skills, bốn routing commands, và một deterministic plugin. Không có orchestration runtime — mọi thứ đều là file cấu hình OpenCode native (agents, permissions, skills, commands).
+OpenCode CrewKit là một hệ thống agent tối giản, native-first cho [OpenCode](https://opencode.ai): bốn primary agents, một knowledge governor, bốn intelligence subagents, năm skills (3 kit-owned + Superpowers external), bốn routing commands, và hai deterministic plugins. Không có orchestration runtime — mọi thứ đều là file cấu hình OpenCode native (agents, permissions, skills, commands).
 
 ## Bốn truths
 
@@ -103,12 +101,12 @@ WikiGuy (`mode: all`) vừa user-facing (direct mode: reconciliation questions a
 - Permission dùng pattern rules, rule khớp **sau cùng** thắng: rule rộng `"*"` trước, rule hẹp sau
 - Subagents không bao giờ spawn agent (`task: deny`) và không bao giờ edit (`edit: deny`)
 - Agents không có OMO runtime references; lineage prompt từ OMO (Sisyphus/Hephaestus/Explore/Librarian/Oracle), xem `THIRD-PARTY-NOTICES.md`
-- Prompt fragments dùng chung (mode flows, delegation common core) sống trong `.opencode/refs/` (kit-level resource, ngang hàng agent/command/skill/plugin) — agents đọc qua runtime path `~/.config/opencode/refs/<name>.md` sau classification (PatchGuy hard gate) hoặc khi cần delegation; per-agent Need wording giữ inline trong prompt
+- Prompt fragments dùng chung (mode flows, delegation common core) sống trong `.opencode/skill/` dạng OpenCode skills (`bug-flow`, `change-request-flow`, `delegation-policy`) — agents load qua `skill` tool on-demand (`skill("bug-flow")` / `skill("change-request-flow")` sau classification PatchGuy hard gate; `skill("delegation-policy")` khi delegate); per-agent Need wording giữ inline trong prompt. Không còn refs/ directory.
 - Display-format rule: YAML chỉ cho schema short-scalar/enum trao đổi agent-to-agent (không parser, không prose đa dòng); labeled markdown cho mọi artifact trình user chứa prose
 
 ## Mô hình cài đặt
 
-`install.sh` idempotent: symlink từng file vào `~/.config/opencode/` (agent, command, skill, plugin) và symlink nguyên thư mục `refs/` (kit-level, ngang hàng agent/), quản lý block global rules trong `~/.config/opencode/AGENTS.md`, pre-flight môi trường (Superpowers plugin, ast-grep, MCP Context7/Exa, WikiGuy plugin). Khi nâng cấp từ bản có `agent/refs/` cũ, install tự dọn symlink `$DEST/agent/refs` lửng lơ. `--force` thay thế regular file xung đột. Sau cài đặt phải khởi động lại opencode (config không hot-reload). Chi tiết: workflow `installation`.
+`install.sh` idempotent: symlink từng file vào `~/.config/opencode/` (agent, command, skill, plugin) — skill dirs auto-symlink qua `skill/*/SKILL.md` glob (3 kit skills + external), quản lý block global rules trong `~/.config/opencode/AGENTS.md`, pre-flight môi trường (Superpowers plugin, ast-grep, MCP Context7/Exa, WikiGuy plugin). Khi nâng cấp từ bản có `refs/` cũ, install tự dọn symlink `$DEST/refs` lửng lơ (refs moved sang skills/). `--force` thay thế regular file xung đột. Sau cài đặt phải khởi động lại opencode (config không hot-reload). Chi tiết: workflow `installation`.
 
 ## Routing commands
 
@@ -122,7 +120,7 @@ WikiGuy (`mode: all`) vừa user-facing (direct mode: reconciliation questions a
 ## Luồng chính
 
 - **BuildMate**: explore → design → ⏸ approval gate (material design decisions) → Superpowers plan → TDD → verify → code-reviewer dispatch
-- **PatchGuy**: classification hard gate (output `Classification: BUG | CHANGE REQUEST` trước mọi action) → load ref flow tương ứng (`~/.config/opencode/refs/bug_flow.md` | `change_request_flow.md`) → sherlock/WikiGuy evidence → root cause / impact → change contract (Recommended flow + Alternative flows, labeled markdown) → ⏸ approval (user chọn flow: 1-step | multi-step+brainstorming+planning) → implement theo flow đã chọn (Flow Menu) → verify → **WikiGuy auto-sync** (bắt buộc cho change request)
+- **PatchGuy**: classification hard gate (output `Classification: BUG | CHANGE REQUEST` trước mọi action) → load skill flow tương ứng (`skill("bug-flow")` | `skill("change-request-flow")`) → sherlock/WikiGuy evidence → root cause / impact → change contract (Recommended flow + Alternative flows, labeled markdown) → ⏸ approval (user chọn flow: 1-step | multi-step+brainstorming+planning) → implement theo flow đã chọn (Flow Menu) → verify → **WikiGuy auto-sync** (bắt buộc cho change request)
 - **LemmeCook**: goal → explore → execute → verify → outcome report (bắt buộc) → Q1 knowledge impact → Q2 apply wiki plan
 - **WikiGuy**: query → wiki_search/wiki_read → classify claims → Sherlock verification → freshness → trả lời hoặc báo conflict
 
