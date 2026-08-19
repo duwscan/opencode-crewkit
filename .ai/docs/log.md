@@ -4,3 +4,4 @@
 - 2026-08-18 — updated: `architecture/crewkit-architecture.md`, `specs/agent-prompt-contract.md`, `references/agent-directory.md`, `workflows/knowledge-sync.md`
 - 2026-08-18 — updated: `.ai/docs/architecture/crewkit-architecture.md`, `.ai/docs/specs/agent-prompt-contract.md`, `.ai/docs/workflows/installation.md`
 - 2026-08-18 — updated: `.ai/docs/architecture/crewkit-architecture.md`
+- 2026-08-19 — updated: `.ai/docs/architecture/crewkit-architecture.md`, `.ai/docs/specs/agent-prompt-contract.md`, `.ai/docs/workflows/installation.md`

@@ -10,20 +10,22 @@ tags:
 sources:
   - AGENTS.md
   - .opencode/agent/**
+  - .opencode/refs/**
   - .opencode/command/**
   - .opencode/skill/**
 x_wikiguy:
   knowledge_kind: Specification
   authority: normative
-  verified_commit: 898413f0c2303b487cd072396a6fde990d632cf9
+  verified_commit: a1f93fff6e5bb8ea11e4928259b3046816e1c2fb
   covers:
     - .opencode/agent
+    - .opencode/refs
     - .opencode/command
     - .opencode/skill
     - AGENTS.md
 generated:
   by: wikiguy
-  date: 2026-08-18
+  date: 2026-08-19
 ---
 
 # Agent Prompt Contract
@@ -36,7 +38,7 @@ Hợp đồng chuẩn tắc này ràng buộc cách soạn mọi thành phần t
 - **Skill** = reusable procedure
 - **Command** = user-facing entrypoint (routing only)
 - **Repository specifics** = AGENTS.md của dự án, không bao giờ trong prompt
-- **Refs** (`.opencode/agent/refs/`) = prompt fragments load theo mode hoặc dùng chung: flows load sau classification (PatchGuy hard gate), delegation common core load theo nhu cầu; runtime path `~/.config/opencode/agent/refs/<name>.md` (symlinked bởi install.sh); per-agent wording (Need mapping) giữ inline trong prompt
+- **Refs** (`.opencode/refs/`, kit-level resource ngang hàng agent/command/skill/plugin) = prompt fragments load theo mode hoặc dùng chung: flows load sau classification (PatchGuy hard gate), delegation common core load theo nhu cầu; runtime path `~/.config/opencode/refs/<name>.md` (symlinked bởi install.sh); per-agent wording (Need mapping) giữ inline trong prompt
 
 Cấm: duplicate cùng một workflow trong agent prompt VÀ skill/command.
 
