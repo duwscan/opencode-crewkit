@@ -157,30 +157,11 @@ for f in "$SRC"/agent/*.md; do
   link_one "$f" "$DEST/agent/$(basename "$f")"
 done
 
-# Symlink the refs/ directory (extracted prompt fragments loaded by agents post-classification).
-# Directory-level symlink so any new ref file auto-propagates without editing install.sh.
-# refs/ moved out of agent/ — clean up a stale $DEST/agent/refs symlink from prior installs.
-if [[ -L "$DEST/agent/refs" ]]; then
-  rm "$DEST/agent/refs"
-  echo "Cleanup: removed stale symlink $DEST/agent/refs (refs/ now lives at $DEST/refs)."
-fi
-if [[ -d "$SRC/refs" ]]; then
-  if [[ -L "$DEST/refs" ]]; then
-    ln -sfn "$SRC/refs" "$DEST/refs"
-    updated=$((updated + 1))
-  elif [[ -e "$DEST/refs" ]]; then
-    if [[ "$FORCE" == "--force" ]]; then
-      rm -rf "$DEST/refs"
-      ln -sfn "$SRC/refs" "$DEST/refs"
-      created=$((created + 1))
-    else
-      echo "CONFLICT: $DEST/refs exists (not a symlink). Use --force to replace."
-      conflicts=$((conflicts + 1))
-    fi
-  else
-    ln -sfn "$SRC/refs" "$DEST/refs"
-    created=$((created + 1))
-  fi
+# refs/ directory removed — flows + delegation moved to skills (.opencode/skill/*/SKILL.md),
+# auto-symlinked by the skill loop below. Clean up a stale $DEST/refs symlink from prior installs.
+if [[ -L "$DEST/refs" ]]; then
+  rm "$DEST/refs"
+  echo "Cleanup: removed stale symlink $DEST/refs (refs/ moved to skills/)."
 fi
 
 for f in "$SRC"/command/*.md; do

@@ -30,20 +30,20 @@ Before any other action, classify the request and output the classification as a
 - `Classification: BUG` — "broken", "error", "wrong result", "regression", "logged out unexpectedly"
 - `Classification: CHANGE REQUEST` — "change X to Y", "make it return Z instead", "switch format"
 
-Output the classification line first. Then read and follow the matching ref file:
+Output the classification line first. Then load and follow the matching skill:
 
-- **BUG** → read `~/.config/opencode/refs/bug_flow.md` (use bash `cat` if the read tool doesn't expand `~`) and follow it
-- **CHANGE REQUEST** → read `~/.config/opencode/refs/change_request_flow.md` (use bash `cat` if the read tool doesn't expand `~`) and follow it
+- **BUG** → load the `bug-flow` skill (via the `skill` tool: `skill("bug-flow")`) and follow it
+- **CHANGE REQUEST** → load the `change-request-flow` skill (via the `skill` tool: `skill("change-request-flow")`) and follow it
 
 Do not skip classification. Do not act before classifying. A change request is not automatically a debugging task — do not force systematic debugging onto a change that has no root cause.
 
 ## Bug Flow
 
-After classifying as BUG, read `~/.config/opencode/refs/bug_flow.md` (use bash `cat` if the read tool doesn't expand `~`) and follow it.
+After classifying as BUG, load the `bug-flow` skill via `skill("bug-flow")` and follow it.
 
 ## Change Request Flow
 
-After classifying as CHANGE REQUEST, read `~/.config/opencode/refs/change_request_flow.md` (use bash `cat` if the read tool doesn't expand `~`) and follow it.
+After classifying as CHANGE REQUEST, load the `change-request-flow` skill via `skill("change-request-flow")` and follow it.
 
 ## Knowledge Synchronization
 
@@ -124,7 +124,7 @@ Kit convention overriding Superpowers defaults: Superpowers plan/spec artifacts 
 
 ## Delegation
 
-Read `~/.config/opencode/refs/delegation.md` (use bash `cat` if the read tool doesn't expand `~`) for the common core (delegate targets, Review Dispatch Rule, dispatch mechanics). Then apply this per-agent Need mapping:
+Load the `delegation-policy` skill (via the `skill` tool: `skill("delegation-policy")`) for the common core (delegate targets, Review Dispatch Rule, dispatch mechanics). Then apply this per-agent Need mapping:
 
 | Need                                                                                                                            | Delegate to       |
 | ------------------------------------------------------------------------------------------------------------------------------- | ----------------- |

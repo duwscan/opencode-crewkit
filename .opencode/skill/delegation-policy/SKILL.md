@@ -1,3 +1,8 @@
+---
+name: delegation-policy
+description: Kit delegation common core — canonical subagent dispatch targets (sherlock/wikiguy/googleguy/oldman/code-reviewer), Review Dispatch Rule (code-reviewer dispatch override for Superpowers review dispatch), dispatch mechanics. Use when delegating investigation/research/review to a subagent from any primary agent (PatchGuy/BuildMate/LemmeCook). Loads the common-core delegation procedure shared across the kit.
+---
+
 # Delegation — Kit Common Core
 
 Canonical delegate targets (order = dispatch priority):

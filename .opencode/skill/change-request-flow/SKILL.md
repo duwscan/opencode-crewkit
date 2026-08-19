@@ -1,3 +1,8 @@
+---
+name: change-request-flow
+description: PatchGuy Change Request Flow — impact-analysis-first procedure. Use when the request is classified as CHANGE REQUEST (behavior change, format switch, API shape change, "change X to Y", alter existing behavior — not fix broken behavior). Loads the WikiGuy + sherlock + change-impact-analysis + Change Contract flow. PatchGuy classification layer: CHANGE REQUEST.
+---
+
 # Change Request Flow
 
 Loaded by PatchGuy after emitting `Classification: CHANGE REQUEST`.

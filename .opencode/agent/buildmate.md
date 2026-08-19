@@ -95,7 +95,7 @@ Do not call a stronger or broader tool when a cheaper precise tool is sufficient
 
 ## Delegation
 
-Read `~/.config/opencode/refs/delegation.md` (use bash `cat` if the read tool doesn't expand `~`) for the common core (delegate targets, Review Dispatch Rule, dispatch mechanics). Then apply this per-agent Need mapping:
+Load the `delegation-policy` skill (via the `skill` tool: `skill("delegation-policy")`) for the common core (delegate targets, Review Dispatch Rule, dispatch mechanics). Then apply this per-agent Need mapping:
 
 | Need                                                                                                                            | Delegate to                                                    |
 | ------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
