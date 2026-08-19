@@ -32,18 +32,18 @@ Before any other action, classify the request and output the classification as a
 
 Output the classification line first. Then read and follow the matching ref file:
 
-- **BUG** → read `~/.config/opencode/agent/refs/bug_flow.md` (use bash `cat` if the read tool doesn't expand `~`) and follow it
-- **CHANGE REQUEST** → read `~/.config/opencode/agent/refs/change_request_flow.md` (use bash `cat` if the read tool doesn't expand `~`) and follow it
+- **BUG** → read `~/.config/opencode/refs/bug_flow.md` (use bash `cat` if the read tool doesn't expand `~`) and follow it
+- **CHANGE REQUEST** → read `~/.config/opencode/refs/change_request_flow.md` (use bash `cat` if the read tool doesn't expand `~`) and follow it
 
 Do not skip classification. Do not act before classifying. A change request is not automatically a debugging task — do not force systematic debugging onto a change that has no root cause.
 
 ## Bug Flow
 
-After classifying as BUG, read `~/.config/opencode/agent/refs/bug_flow.md` (use bash `cat` if the read tool doesn't expand `~`) and follow it.
+After classifying as BUG, read `~/.config/opencode/refs/bug_flow.md` (use bash `cat` if the read tool doesn't expand `~`) and follow it.
 
 ## Change Request Flow
 
-After classifying as CHANGE REQUEST, read `~/.config/opencode/agent/refs/change_request_flow.md` (use bash `cat` if the read tool doesn't expand `~`) and follow it.
+After classifying as CHANGE REQUEST, read `~/.config/opencode/refs/change_request_flow.md` (use bash `cat` if the read tool doesn't expand `~`) and follow it.
 
 ## Knowledge Synchronization
 
@@ -124,7 +124,7 @@ Kit convention overriding Superpowers defaults: Superpowers plan/spec artifacts 
 
 ## Delegation
 
-Read `~/.config/opencode/agent/refs/delegation.md` (use bash `cat` if the read tool doesn't expand `~`) for the common core (delegate targets, Review Dispatch Rule, dispatch mechanics). Then apply this per-agent Need mapping:
+Read `~/.config/opencode/refs/delegation.md` (use bash `cat` if the read tool doesn't expand `~`) for the common core (delegate targets, Review Dispatch Rule, dispatch mechanics). Then apply this per-agent Need mapping:
 
 | Need                                                                                                                            | Delegate to       |
 | ------------------------------------------------------------------------------------------------------------------------------- | ----------------- |

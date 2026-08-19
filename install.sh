@@ -157,23 +157,28 @@ for f in "$SRC"/agent/*.md; do
   link_one "$f" "$DEST/agent/$(basename "$f")"
 done
 
-# Symlink the agent/refs/ directory (extracted prompt fragments loaded by agents post-classification).
+# Symlink the refs/ directory (extracted prompt fragments loaded by agents post-classification).
 # Directory-level symlink so any new ref file auto-propagates without editing install.sh.
-if [[ -d "$SRC/agent/refs" ]]; then
-  if [[ -L "$DEST/agent/refs" ]]; then
-    ln -sfn "$SRC/agent/refs" "$DEST/agent/refs"
+# refs/ moved out of agent/ — clean up a stale $DEST/agent/refs symlink from prior installs.
+if [[ -L "$DEST/agent/refs" ]]; then
+  rm "$DEST/agent/refs"
+  echo "Cleanup: removed stale symlink $DEST/agent/refs (refs/ now lives at $DEST/refs)."
+fi
+if [[ -d "$SRC/refs" ]]; then
+  if [[ -L "$DEST/refs" ]]; then
+    ln -sfn "$SRC/refs" "$DEST/refs"
     updated=$((updated + 1))
-  elif [[ -e "$DEST/agent/refs" ]]; then
+  elif [[ -e "$DEST/refs" ]]; then
     if [[ "$FORCE" == "--force" ]]; then
-      rm -rf "$DEST/agent/refs"
-      ln -sfn "$SRC/agent/refs" "$DEST/agent/refs"
+      rm -rf "$DEST/refs"
+      ln -sfn "$SRC/refs" "$DEST/refs"
       created=$((created + 1))
     else
-      echo "CONFLICT: $DEST/agent/refs exists (not a symlink). Use --force to replace."
+      echo "CONFLICT: $DEST/refs exists (not a symlink). Use --force to replace."
       conflicts=$((conflicts + 1))
     fi
   else
-    ln -sfn "$SRC/agent/refs" "$DEST/agent/refs"
+    ln -sfn "$SRC/refs" "$DEST/refs"
     created=$((created + 1))
   fi
 fi

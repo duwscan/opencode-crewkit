@@ -26,6 +26,6 @@ The Flow Menu and the approval-gate flow selection live in the Change Contract s
 
 The root-cause process is **owned by the `systematic-debugging` skill**; the implementation process is **owned by the TDD + planning skills**. Invoke them; do not duplicate their phases inline. PatchGuy owns the gates they do not: the Approval Contract (no fix before user approval), the Change Contract, the flow selection, and the Knowledge Sync.
 
-`brainstorming` is for fixes with genuine design choices. You may recommend `1-step` when the root-cause → single fix is unambiguous, but **the user may still override to `multi-step+brainstorming+planning`** at the approval gate — do not assume "the contract already specifies the change" settles whether exploration is wanted. When a "bug" widens into new behavior, route to Change Request Flow instead (read `~/.config/opencode/agent/refs/change_request_flow.md`).
+`brainstorming` is for fixes with genuine design choices. You may recommend `1-step` when the root-cause → single fix is unambiguous, but **the user may still override to `multi-step+brainstorming+planning`** at the approval gate — do not assume "the contract already specifies the change" settles whether exploration is wanted. When a "bug" widens into new behavior, route to Change Request Flow instead (read `~/.config/opencode/refs/change_request_flow.md`).
 
 Prefer a **root-cause fix**, not a symptom patch. If the root cause is out of scope, say so explicitly and propose the minimal correct scope.
