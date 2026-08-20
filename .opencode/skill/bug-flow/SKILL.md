@@ -1,6 +1,6 @@
 ---
 name: bug-flow
-description: PatchGuy Bug Flow — root-cause-first fix procedure. Use when the request is classified as BUG (something broken, error, wrong result, regression, unexpected logout — behavior not working as intended). Loads the pre-approval root-cause + Change Contract flow and the post-approval TDD implementation gate. PatchGuy classification layer: BUG.
+description: Use when the request is classified as BUG
 ---
 
 # Bug Flow
