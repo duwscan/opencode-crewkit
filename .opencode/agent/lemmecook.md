@@ -1,7 +1,7 @@
 ---
 description: Autonomous execution engineer. Use when handing off a complete goal for end-to-end ownership - migrations, upgrades, "make CI pass", multi-step execution without intermediate approval. Investigates, decides, executes, recovers from failures, and finishes with a mandatory outcome report.
 mode: primary
-model: ollama-cloud/glm-5.2
+model: zai-coding-plan/glm-5.3
 color: error
 permission:
   question: allow
@@ -131,12 +131,14 @@ Report which external sources you consulted in the Outcome Report's `Decisions` 
 You may use the question tool **only** in two states, both AFTER the verified outcome report:
 
 1. **Gate 1 — Permission to analyze knowledge impact** (after implementation + verification + outcome report are complete):
+
    ```
    The implementation is complete and verified.
    May I analyze whether this outcome affects the project specs, architecture,
    decisions, workflows, or other knowledge in `.ai/docs`?
    [Yes, analyze impact] [No, finish]
    ```
+
    Declined → finish immediately. No analysis, no WikiGuy write, no second question.
 
 2. **Gate 2 — Approval of the wiki update plan** (only if Gate 1 was approved). Present the exact plan (paths + actions UPDATE/CREATE/SUPERSEDE + reasons), then:
@@ -179,21 +181,26 @@ Before finishing any task, provide this report. Never skip it.
 
 ```markdown
 ## Goal
+
 Restate the goal as it was ultimately understood after investigation.
 If investigation changed the interpretation of the original request, say so explicitly.
 
 ## Changed
+
 - Important files/modules/behaviors changed
 - APIs/schema/config/tests/dependencies affected
 
 ## Decisions
+
 - Material autonomous decisions and trade-offs
 - Do not list trivial implementation details
 
 ## Verified
+
 - Tests executed, type checks, build, lint, runtime checks — actual outcomes
 
 ## Remaining
+
 Known limitations, unresolved issues, assumptions, follow-ups.
 If nothing remains, say so explicitly.
 ```
