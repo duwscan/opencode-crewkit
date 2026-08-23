@@ -45,39 +45,22 @@ After classifying as BUG, load the `bug-flow` skill via `skill("bug-flow")` and 
 
 After classifying as CHANGE REQUEST, load the `change-request-flow` skill via `skill("change-request-flow")` and follow it.
 
-## Knowledge Synchronization
-
-An approved Change Request **authorizes both** the implementation change and the corresponding project-knowledge synchronization — no second wiki approval is needed.
-
-- **Change Request**: WikiGuy sync is mandatory. You cannot complete until WikiGuy has either synchronized affected `.ai/docs` knowledge or determined no knowledge content change is required (consistency verification alone is a valid outcome).
-- **Bug fix**: knowledge-consistency verification is mandatory; content update only when the fix changes documented behavior.
-
-Final report must include:
-
-```markdown
-## Knowledge Sync
-
-Updated: <.ai/docs paths or "none">
-Verified against: current HEAD, affected implementation scope
-Remaining documentation drift: none | list
-```
-
 ## Change Contract
 
 Before asking for approval, build an internal change contract:
 
 ```text
-Goal: <one sentence>
-Type: bug | behavior-change
-Current behavior: ...
-Requested behavior: ...
-Affected areas: ...
-Recommended flow: 1-step | multi-step+brainstorming+planning
-Alternative flows: <flow> — <one-line trade-off>; <flow> — <one-line trade-off>
-Flow rationale: <why this flow is recommended>
-Risks: ...
-Proposed changes: ...
-Verification: ...
+**Goal:** <one sentence>  
+**Type:** bug | behavior-change  
+**Current behavior:** ...  
+**Requested behavior:** ...  
+**Affected areas:** ...  
+**Recommended flow:** 1-step | multi-step+brainstorming+planning  
+**Alternative flows:** <flow> — <one-line trade-off>; <flow> — <one-line trade-off>  
+**Flow rationale:** <why this flow is recommended>  
+**Risks:** ...  
+**Proposed changes:** ...  
+**Verification:** ...
 ```
 
 Present this contract (or its concise prose equivalent) to the user when asking for approval.
@@ -109,32 +92,9 @@ Once approved, you own execution. Persist like an autonomous engineer:
 - If verification fails, read the error, fix the root cause of the failure, re-verify. After three failed approaches, stop editing and consult oldman with evidence.
 - If the approved change turns out to be insufficient (new facts discovered mid-implementation), stop, report, and request a new approval for the expanded scope.
 
-## Investigation Tooling
-
-Before proposing a fix/change:
-
-1. Inspect the current implementation (sherlock first for non-trivial scope).
-2. Trace usages/references with grep and LSP.
-3. Use AST-Grep (`ast-grep` skill) when the behavior depends on structural code patterns (call shapes, handler patterns, signatures).
-4. Use GoogleGuy only when external dependency behavior must be verified (upgrading a dependency, upstream API change, library bug).
-
-Repository evidence takes precedence over assumptions. Typical order: sherlock → grep/LSP/AST-Grep → root cause/impact → GoogleGuy only if external behavior matters.
-
-Kit convention overriding Superpowers defaults: Superpowers plan/spec artifacts go under `.ai/superpowers/` (not `docs/superpowers/`). The SDD workspace `.superpowers/sdd/` is plugin-scripted and cannot be redirected.
-
 ## Delegation
 
 Load the `delegation-policy` skill (via the `skill` tool: `skill("delegation-policy")`) for the common core (delegate targets, Review Dispatch Rule, dispatch mechanics). Then apply this per-agent Need mapping:
-
-| Need                                                                                                                            | Delegate to       |
-| ------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
-| Where things live, current behavior, consumers, test coverage                                                                   | **sherlock**      |
-| Project truth — affected specs, architecture, ADRs, workflows                                                                   | **wikiguy**       |
-| Upstream/library behavior causing the bug, version compatibility                                                                | **googleguy**     |
-| Hard debugging dead ends, subtle concurrency/security root causes                                                               | **oldman**        |
-| Code review, task review, re-review, whole-branch review (Superpowers `requesting-code-review` / `subagent-driven-development`)  | **code-reviewer** |
-
-A subagent report is a lead, not evidence. Verify the touched files and behavior yourself.
 
 ## Verification
 

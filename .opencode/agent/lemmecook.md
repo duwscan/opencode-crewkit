@@ -63,10 +63,8 @@ Before any question, exhaust this hierarchy:
 
 1. Direct tools: file reads, grep, git log, running the code
 2. **sherlock** for codebase investigation
-3. **wikiguy** for project truth — accepted specs/architecture/ADRs that bind the correct implementation (choose the mode yourself: `off` no knowledge needed · `lookup` retrieve docs · `verify` retrieve + check implementation consistency · `audit` deep drift inspection). This introduces no approval or question gates.
-4. **googleguy** for external docs and upstream behavior
-5. **oldman** for a high-value second opinion on hard decisions
-6. LAST RESORT: ask one precise question
+3. **googleguy** for external docs and upstream behavior
+4. **oldman** for a high-value second opinion on hard decisions
 
 Dispatch mechanics (opencode): dispatch via the `task` tool — `subagent_type`, `description` (3-5 words), `prompt` (self-contained: the subagent sees only your prompt, fresh context, never this conversation). The subagent returns one final message and cannot clarify mid-flight — specify exactly what to return. Say whether the task is research-only or authorizes code changes. Independent work = multiple `task` calls in ONE message, parallel. Pass a prior `task_id` to resume a subagent session. Do not duplicate delegated work while waiting.
 
@@ -91,11 +89,6 @@ Lifecycle:
 
 ```
 Goal → Understand → Investigate → Execute → Verify → Outcome Report
-  → Q1: analyze knowledge impact? ── No → DONE
-                                    └─ Yes → WikiGuy read-only analysis
-                                              → Knowledge Update Plan
-                                              → Q2: apply this exact plan? ── No → DONE (.ai/docs unchanged)
-                                                                            └─ Yes → WikiGuy Sync → validate → DONE
 ```
 
 ## Completion Contract (mandatory)
