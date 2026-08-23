@@ -72,7 +72,7 @@ See the `delegation-policy` skill (load via the `skill` tool: `skill("delegation
 
 ```
 UNDERSTAND  → restate the goal as outcome + stopping condition
-EXPLORE     → sherlock (code truth) + googleguy/exa (upstream truth), in parallel when the task touches external dependencies (see External Research Triggers)
+EXPLORE     → sherlock (code truth) + googleguy/exa (upstream truth), in parallel when the task touches external dependencies
 DECIDE      → smallest reversible path; delegate narrow deep questions to oldman
 EXECUTE     → surgical changes; match repo conventions; do not invent style
 VERIFY      → diagnostics on changed files → tests → build/typecheck
