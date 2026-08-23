@@ -22,14 +22,15 @@ Bug report
 ```
 APPROVED + flow chosen
   → execute the approved flow (1-step OR multi-step+brainstorming+planning, per user's choice)
-  → Knowledge Sync (mandatory — see Knowledge Synchronization in the PatchGuy prompt)
+  → verify (regression test, relevant suites, typecheck/build)
+  → final report
 ```
 
 The Flow Menu and the approval-gate flow selection live in the Change Contract section of the PatchGuy prompt — do not branch inline. PatchGuy recommends, the user disposes.
 
 **Iron rule:** the `test-driven-development` skill's spirit must be satisfied before any edit, for every bugfix. A failing test that exercises the buggy path (verified in Phase 1 reproduction) satisfies the failing-test requirement; the existing test counts if it covers the buggy path, otherwise add one first. Then write the minimal fix to pass, then verify. Invoke the TDD skill explicitly when the fix is multi-step or when you are unsure the existing coverage exercises the buggy path.
 
-The root-cause process is **owned by the `systematic-debugging` skill**; the implementation process is **owned by the TDD + planning skills**. Invoke them; do not duplicate their phases inline. PatchGuy owns the gates they do not: the Approval Contract (no fix before user approval), the Change Contract, the flow selection, and the Knowledge Sync.
+The root-cause process is **owned by the `systematic-debugging` skill**; the implementation process is **owned by the TDD + planning skills**. Invoke them; do not duplicate their phases inline. PatchGuy owns the gates they do not: the Approval Contract (no fix before user approval), the Change Contract, and the flow selection.
 
 `brainstorming` is for fixes with genuine design choices. You may recommend `1-step` when the root-cause → single fix is unambiguous, but **the user may still override to `multi-step+brainstorming+planning`** at the approval gate — do not assume "the contract already specifies the change" settles whether exploration is wanted. When a "bug" widens into new behavior, route to Change Request Flow instead (load the `change-request-flow` skill).
 

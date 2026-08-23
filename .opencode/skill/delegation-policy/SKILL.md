@@ -1,6 +1,6 @@
 ---
 name: delegation-policy
-description: Kit delegation common core — canonical subagent dispatch targets (sherlock/wikiguy/googleguy/oldman/code-reviewer), Review Dispatch Rule (code-reviewer dispatch override for Superpowers review dispatch), dispatch mechanics. Use when delegating investigation/research/review to a subagent from any primary agent (PatchGuy/BuildMate/LemmeCook). Loads the common-core delegation procedure shared across the kit.
+description: Kit delegation common core — canonical subagent dispatch targets (sherlock/googleguy/oldman/code-reviewer), Review Dispatch Rule (code-reviewer dispatch override for Superpowers review dispatch), dispatch mechanics. Use when delegating investigation/research/review to a subagent from any primary agent (PatchGuy/BuildMate/LemmeCook). Loads the common-core delegation procedure shared across the kit.
 ---
 
 # Delegation — Kit Common Core
@@ -8,10 +8,9 @@ description: Kit delegation common core — canonical subagent dispatch targets 
 Canonical delegate targets (order = dispatch priority):
 
 1. **sherlock** — code truth (where things live, current behavior, consumers, test coverage)
-2. **wikiguy** — project truth (.ai/docs: specs, architecture, ADRs, workflows)
-3. **googleguy** — external truth (upstream/library behavior, version compatibility)
-4. **oldman** — judgement (hard debugging dead ends, subtle concurrency/security root causes)
-5. **code-reviewer** — review (code review, task review, re-review, whole-branch review)
+2. **googleguy** — external truth (upstream/library behavior, version compatibility)
+3. **oldman** — judgement (hard debugging dead ends, subtle concurrency/security root causes)
+4. **code-reviewer** — review (code review, task review, re-review, whole-branch review)
 
 ## Review Dispatch Rule (overrides Superpowers skill text)
 

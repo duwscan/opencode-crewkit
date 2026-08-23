@@ -106,24 +106,12 @@ check_mcp() {
   fi
 }
 
-check_wikiguy_plugin() {
-  local linked=yes configured=yes cfg
-  if [[ ! -e "$DEST/plugin/wiki-guy.ts" ]]; then linked=no; fi
-  for cfg in "$DEST/opencode.json" "$DEST/opencode.jsonc"; do
-    [[ -f "$cfg" ]] && grep -q "wiki-guy.ts" "$cfg" 2>/dev/null && configured=yes && break
-    [[ -f "$cfg" ]] && configured=no
-  done
+check_global_rules() {
   echo
-  if [[ $linked == yes && $configured == yes ]]; then
-    echo "WikiGuy plugin: symlinked and configured."
-  else
-    echo "WARNING: WikiGuy plugin incomplete (symlinked: $linked, configured: $configured)."
-    echo "         Add \"./plugin/wiki-guy.ts\" to the plugin array in $DEST/opencode.json(c)."
-  fi
   if grep -qF "<!-- crewkit:global-rules:begin -->" "$DEST/AGENTS.md" 2>/dev/null; then
-    echo "Global rules (.ai/ redirect): managed block present in $DEST/AGENTS.md (auto-loaded)."
+    echo "Global rules (Superpowers artifact paths): managed block present in $DEST/AGENTS.md (auto-loaded)."
   else
-    echo "WARNING: global rules managed block missing from $DEST/AGENTS.md — re-run install.sh."
+    echo "WARNING: global rules managed block missing from \$DEST/AGENTS.md — re-run install.sh."
   fi
 }
 
@@ -164,6 +152,19 @@ if [[ -L "$DEST/refs" ]]; then
   echo "Cleanup: removed stale symlink $DEST/refs (refs/ moved to skills/)."
 fi
 
+# WikiGuy layer removed (agent, command, plugin). Heal prior installs:
+# drop stale symlinks and flag leftover config references.
+for stale in agent/wikiguy.md command/wiki-guy-save-it.md plugin/wiki-guy.ts; do
+  if [[ -L "$DEST/$stale" ]]; then
+    rm "$DEST/$stale"
+    echo "Cleanup: removed stale symlink $DEST/$stale (WikiGuy removed)."
+  fi
+done
+for cfg in "$DEST/opencode.json" "$DEST/opencode.jsonc"; do
+  [[ -f "$cfg" ]] && grep -q "wiki-guy.ts" "$cfg" 2>/dev/null && \
+    echo "NOTE: $cfg still references \"./plugin/wiki-guy.ts\" — remove that entry from the plugin array (WikiGuy was removed)."
+done
+
 for f in "$SRC"/command/*.md; do
   link_one "$f" "$DEST/command/$(basename "$f")"
 done
@@ -192,7 +193,7 @@ check_superpowers_gate() {
     echo "Superpowers gate: symlinked and configured (strips superpowers bootstrap from non-superpowers agents)."
   else
     echo "WARNING: Superpowers gate incomplete (symlinked: $linked, configured: $configured)."
-    echo "         Without it, every non-superpowers agent (subagents, wikiguy, ...) receives the superpowers bootstrap."
+    echo "         Without it, every non-superpowers agent (subagents, ...) receives the superpowers bootstrap."
   fi
   # Drift canary: the gate matches the bootstrap by literal markers. If upstream
   # superpowers.js rewords them, the gate silently no-ops — surface that here.
@@ -211,7 +212,7 @@ check_superpowers
 check_superpowers_gate
 check_ast_grep
 check_mcp
-check_wikiguy_plugin
+check_global_rules
 append_global_rules
 
 echo

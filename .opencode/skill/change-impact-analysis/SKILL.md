@@ -19,12 +19,12 @@ Do not use for: bug investigation with an unknown cause (use systematic debuggin
 
 ## Procedure
 
-1. **Establish project truth.** If a `.ai/docs` corpus exists, retrieve affected specs/architecture/decisions/workflows through WikiGuy (dispatch as subagent — it returns evidence and conflict reports, never questions). Note each document's freshness (verified/stale/unverified).
+1. **Establish project truth.** Read the project's own documentation (AGENTS.md, README, docs/) for stated contracts and constraints that bind the behavior in question. Note anything stale or contradicted by code.
 2. **Establish current state.** Search the repository for everything that implements or consumes the behavior in question. Use parallel searches: definition sites, call sites, tests, configs, docs.
 3. **Establish requested state.** Restate it precisely enough that both states could be expressed as assertions or examples.
 4. **Compute the delta.** The exact difference between the two states - not the implementation steps, the semantic difference.
-5. **Trace dependencies.** Everything that touches the affected surface: direct consumers, indirect consumers (via API/schema/serialization), tests, migrations, documentation, external contracts, project knowledge documents.
-6. **Assess impact and risks.** Breaking changes first. Then behavioral drift, stale consumers, migration burden, rollback difficulty, knowledge drift (normative specs contradicted by the requested state).
+5. **Trace dependencies.** Everything that touches the affected surface: direct consumers, indirect consumers (via API/schema/serialization), tests, migrations, documentation, external contracts.
+6. **Assess impact and risks.** Breaking changes first. Then behavioral drift, stale consumers, migration burden, rollback difficulty, documentation drift (stated docs contradicted by the requested state).
 7. **Propose the change.** The smallest correct set of edits. Explicitly out-of-scope items listed separately.
 
 ## Output Format
@@ -32,7 +32,7 @@ Do not use for: bug investigation with an unknown cause (use systematic debuggin
 Produce this structure (labeled markdown — every label present, values may be prose):
 
 ```markdown
-**Knowledge:** corpus present|absent · affected specs: ... · architecture: ... · decisions: ... · workflows: ... · freshness verified|stale|unverified|n/a
+**Project docs:** docs read (AGENTS.md/README/docs/) · relevant statements: ... · freshness current|stale|absent
 
 **Current state:** behavior + where it lives (files/symbols as evidence)
 
@@ -50,7 +50,7 @@ Produce this structure (labeled markdown — every label present, values may be 
 
 **Risks:** ordered by severity
 
-**Knowledge impact:** required true|false — per affected document: UPDATE | CREATE | SUPERSEDE | DEPRECATE | VERIFY_ONLY
+**Documentation impact:** docs must change true|false — which docs and how
 
 **Proposed change:** smallest correct edit set, in order
 
@@ -62,6 +62,6 @@ Produce this structure (labeled markdown — every label present, values may be 
 ## Rules
 
 - Every claim about current behavior must cite a file/symbol you actually saw. If you did not see it, mark it as assumption.
-- Knowledge claims must cite `.ai/docs` paths retrieved via WikiGuy — do not invent spec content; if the corpus is absent, write `corpus absent` in **Knowledge** and move on.
+- Documentation claims must cite file paths you actually read — do not invent doc content; if the project has no relevant docs, write `docs absent` in **Project docs** and move on.
 - If the delta is ambiguous (multiple interpretations of the request), surface that at the top of the output - the calling agent needs it before approval.
 - Never edit files during this analysis.

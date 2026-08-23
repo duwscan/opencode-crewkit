@@ -5,7 +5,7 @@
 // You have superpowers...") into the first user message of EVERY session step
 // via `experimental.chat.messages.transform`. The hook input is empty — the
 // plugin cannot tell which agent is running — so subagent sessions (sherlock,
-// wikiguy, ...) pay the token cost for instructions they are forbidden to
+// googleguy, ...) pay the token cost for instructions they are forbidden to
 // follow. (Hidden internal agents like title/summary generate titles through
 // a separate LLM path that does not route through this transform, but they
 // are kept in the strip list as defense-in-depth in case that changes.)
@@ -26,7 +26,6 @@ const STRIP_AGENTS = new Set([
   "sherlock",
   "googleguy",
   "oldman",
-  "wikiguy",
   "lemmecook",
   "code-reviewer",
   // native agents replaced by crewkit agents

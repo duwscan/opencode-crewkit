@@ -1,14 +1,12 @@
 # OpenCode CrewKit
 
-A minimal, native-first agent system for OpenCode: four primary agents
-(BuildMate, PatchGuy, LemmeCook, WikiGuy), four intelligence subagents
+A minimal, native-first agent system for OpenCode: three primary agents
+(BuildMate, PatchGuy, LemmeCook), four intelligence subagents
 (Sherlock, GoogleGuy, OldMan, CodeReviewer), two custom skills (`ast-grep`,
-`change-impact-analysis`), four routing commands (`/build`, `/patch`, `/cook`,
-`/wiki-guy-save-it`), and two deterministic plugins (`wiki-guy.ts`,
-`superpowers-gate.ts`).
+`change-impact-analysis`), three routing commands (`/build`, `/patch`,
+`/cook`), and one deterministic plugin (`superpowers-gate.ts`).
 
-Four truths: CODE → Sherlock · PROJECT → WikiGuy (.ai/docs) · EXTERNAL →
-GoogleGuy · JUDGEMENT → OldMan.
+Three truths: CODE → Sherlock · EXTERNAL → GoogleGuy · JUDGEMENT → OldMan.
 
 Source of truth: this repo. Installed into `~/.config/opencode/` via
 per-file symlinks (run `./install.sh`).
@@ -21,7 +19,6 @@ per-file symlinks (run `./install.sh`).
 │   ├── buildmate.md    primary — collaborative feature engineer (Superpowers + approval gates)
 │   ├── patchguy.md     primary — change-controlled maintenance (investigate → propose → approve → fix)
 │   ├── lemmecook.md    primary — autonomous executor (goal ownership + outcome report)
-│   ├── wikiguy.md      all (primary+subagent) — project knowledge governor (.ai/docs, two reconciliation modes)
 │   ├── sherlock.md     subagent — read-only internal code investigator
 │   ├── googleguy.md    subagent — external docs/source researcher
 │   ├── oldman.md       subagent — read-only technical advisor
@@ -32,10 +29,8 @@ per-file symlinks (run `./install.sh`).
 ├── command/
 │   ├── build.md        → buildmate
 │   ├── patch.md        → patchguy
-│   ├── cook.md         → lemmecook
-│   └── wiki-guy-save-it.md → wikiguy
+│   └── cook.md         → lemmecook
 ├── plugin/
-│   ├── wiki-guy.ts         deterministic knowledge tools (wiki_search/read/freshness/save_concept/validate/sync)
 │   └── superpowers-gate.ts strips superpowers bootstrap from non-superpowers agents (strip-list, allow-by-default)
 └── skill/
     ├── ast-grep/SKILL.md
@@ -107,34 +102,16 @@ message of every session step — including subagent sessions — because its
 hook receives no agent context. `superpowers-gate.ts` runs after superpowers
 (auto-discovered plugins register after config-declared ones) and splices the
 bootstrap out for a strip-list of agents: sherlock, googleguy, oldman,
-wikiguy, lemmecook, code-reviewer, native general/scout/explore, and
+lemmecook, code-reviewer, native general/scout/explore, and
 title/summary/compaction (defense-in-depth — hidden agents currently use a
 separate LLM path that bypasses the transform). Allow-by-default: unknown
 agents keep the bootstrap. If upstream changes the bootstrap format, the gate
 no-ops (fail-safe); install.sh greps the cached superpowers.js for the markers
 and warns on drift.
 
-## WikiGuy Layer
-
-WikiGuy (`mode: all`) is both user-facing (direct mode: reconciliation
-questions allowed) and dispatchable (subagent mode: structured conflict
-evidence, never `question()`). `.ai/docs/**` is the only authoritative
-project-knowledge corpus. Normative knowledge is never silently rewritten to
-match code; the user owns source-of-truth decisions. Git recency is freshness
-evidence, never authority.
-
-Integrations:
-- PatchGuy: CR impact = WikiGuy (project truth) + Sherlock (code truth);
-  approved CR authorizes auto knowledge sync; final report has Knowledge Sync.
-- LemmeCook: exactly two post-completion question gates (analyze impact →
-  apply plan); implementation phase remains question-free.
-- Superpowers artifact redirect: plans/specs go under `.ai/superpowers/`
-  (prompt-level convention; `.superpowers/sdd` is plugin-scripted, cannot be
-  redirected without forking).
-
-The plugin registers tools via zod `args` shapes (`@opencode-ai/plugin` Tool
-API); root resolution uses the session `directory` from ToolContext. It must
-be listed in the global config plugin array (install.sh checks).
+Superpowers artifacts (plans/specs) are redirected to `.ai/superpowers/` by
+`GLOBAL-RULES.md` (managed block appended to the global AGENTS.md);
+`.superpowers/sdd` is plugin-scripted and cannot be redirected without forking.
 
 ## Editing conventions
 
@@ -150,7 +127,7 @@ be listed in the global config plugin array (install.sh checks).
   OMO (Sisyphus/Hephaestus/Explore/Librarian/Oracle) adapted for this architecture.
   See THIRD-PARTY-NOTICES.md for attribution — OMO-derived content is distributable
   free of charge for non-commercial use under its Sustainable Use License.
-- Skill loading per agent: WikiGuy/GoogleGuy/OldMan set
+- Skill loading per agent: GoogleGuy/OldMan set
   `tools: { skill: false }` (skill tool fully disabled, `<available_skills>`
   omitted from context). CodeReviewer uses `permission.skill` default-deny
   with exactly two allows — `requesting-code-review` and

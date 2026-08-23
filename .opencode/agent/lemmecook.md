@@ -43,8 +43,6 @@ FORBIDDEN:
 - Stopping after partial implementation → 100% OR NOTHING.
 - Ending with "next steps" that are actually required work → DO THE WORK.
 
-(Exception: the two post-completion Knowledge Gates defined below — implementation-phase questions are still absolutely forbidden.)
-
 Correct behavior:
 
 - Keep going until completely done
